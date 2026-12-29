@@ -250,6 +250,12 @@ static class Yama
         return t.Substring(0, g.Index) + yeni + t.Substring(g.Index + g.Length);
     }
 
+    static string Ekle(string t, string bolum, string anahtar, string deger)
+    {
+        if (Regex.IsMatch(t, @"(?mi)^" + Regex.Escape(anahtar) + "=")) return Degis(t, bolum, anahtar, deger);
+        return new Regex(@"(?m)^\[" + Regex.Escape(bolum) + @"\][^\r\n]*").Replace(t, m => m.Value + "\r\n" + anahtar + "=" + deger, 1);
+    }
+
     static string Goruntu(string t, int en, int boy, int hz)
     {
         const string w = "WinDrv.WindowsClient", d = "D3DDrv.D3DRenderDevice";
@@ -268,6 +274,8 @@ static class Yama
         t = Degis(t, "Engine.Player", "ConfiguredInternetSpeed", "30000");
         t = Degis(t, "Engine.Player", "ConfiguredLanSpeed", "30000");
         t = Degis(t, "IpDrv.TcpNetDriver", "MaxClientRate", "30000");
+        // Dosyada satiri yok; yazilmazsa oda sahibi her oyuncuyu 7000 bayt/sn'ye indiriyor.
+        t = Ekle(t, "IpDrv.TcpNetDriver", "MaxInternetClientRate", "30000");
         t = Degis(t, d, "DesiredRefreshRate", hz.ToString());
         t = Degis(t, d, "UseVSync", "True");
         t = Degis(t, d, "LevelOfAnisotropy", "16");

@@ -10,7 +10,7 @@ I P W LoadLibraryW(const unsigned short *); I P W GetProcAddress(P, const char *
 I P W GetModuleHandleA(const char *); I B W GetModuleHandleExW(U, P, P *); I B W VirtualProtect(P, U, U, U *); I void W Sleep(U); I B W QueryPerformanceCounter(__int64 *); I B W QueryPerformanceFrequency(__int64 *);
 I long W GetWindowLongW(P, int); I long W SetWindowLongW(P, int, long); I B W SetWindowPos(P, P, int, int, int, int, U);
 I P W MonitorFromPoint(__int64, U); I P W GetForegroundWindow(void); I B W ClipCursor(const RECT *); I B W GetMonitorInfoW(P, MONITORINFO *); I B W GetWindowRect(P, RECT *); I B W IsIconic(P); I B W ShowWindow(P, int); I long W DefWindowProcW(P, U, U, long); I long W CallWindowProcW(P, P, U, U, long);
-I P W GetDC(P); I int W ReleaseDC(P, P); I int W GetDeviceCaps(P, int); I U W timeBeginPeriod(U);
+I P W GetDC(P); I int W ReleaseDC(P, P); I int W GetDeviceCaps(P, int); I U W timeBeginPeriod(U); I void W DisableProcessWindowsGhosting(void);
 int _fltused = 1;
 
 static H (W *asilCreate)(P, U, U, P, U, PP *, P *);
@@ -162,6 +162,7 @@ P W Kopru(U surum)
         P m = SistemDll("d3d9.dll"); if (!m) return 0;
         asil = (P (W *)(U))GetProcAddress(m, "Direct3DCreate9"); if (!asil) return 0;
         timeBeginPeriod(1);
+        DisableProcessWindowsGhosting();    // yukleme 5 sn'yi asinca Windows "yanit vermiyor, kapat" demesin
     }
     P o = asil(surum);
     if (o && Kopyala(o, tabloO, 32))
