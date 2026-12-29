@@ -1,0 +1,46 @@
+﻿================================
+  SWAT 4 ONLINE - NASIL KURULUR
+================================
+
+GEREKENLER
+  * SWAT 4 Gold Edition (GOG'dan). Bu pakette OYUN YOKTUR, herkes kendininkini kurar.
+  * Steam açık ve giriş yapılmış olsun. Birlikte oynayacaklar Steam'de arkadaş olsun.
+
+KURULUM (bir kere)
+  1. Zip'e sağ tıkla > "Tümünü ayıkla".
+  2. SWAT4-Online.exe dosyasına çift tıkla.
+     Mavi "Windows bilgisayarınızı korudu" ekranı çıkarsa:
+     "Ek bilgi" > "Yine de çalıştır". (Program imzasız olduğu için çıkıyor.)
+  Bu kadar. Oyunu kendisi bulur, ayarları kendisi yapar.
+  Bulamazsa oyunun klasörünü sorar.
+
+ODA KURACAK KİŞİ
+  1. ODA KUR'a bas. Oyun açılır.
+  2. Oyunda: HOST GAME > modu ve haritayı seç > START SERVER.
+     Hep beraber görev için modu CO-OP yap. LAN seçili kalsın.
+  3. Alt+Tab ile programa dön, arkadaşını seç, DAVET ET'e bas.
+     (Davet şart değil, odan arkadaşlarının listesinde zaten görünür.)
+
+KATILACAK KİŞİ
+  1. SWAT4-Online.exe'yi aç.
+  2. Listeden arkadaşının odasını seç, KATIL'a bas.
+  3. Bekle. Oda hazır olunca oyun açılıp kendiliğinden bağlanır.
+
+DİKKAT
+  * Oynarken SWAT4-Online penceresini KAPATMA. Bağlantı onun üstünden gider.
+  * Oyunu her zaman bu programdan aç, GOG kısayolundan değil.
+  * Herkes bu modu kullanmalı. Modsuz biri "invalid content" hatası alır.
+  * Steam'de "Spacewar oynuyor" yazması normaldir.
+  * Program açılışta kendini günceller, tekrar indirmen gerekmez.
+  * Co-op en fazla 10 kişi, diğer modlar 16 kişi.
+
+SORUN ÇIKARSA
+  * Güvenlik duvarı sorarsa: izin ver.
+  * Arkadaşının odası görünmüyorsa: ikiniz de Steam'de çevrimiçi (görünmez değil) olun.
+  * Ekranda sorun varsa: "Çerçevesiz pencere" kutusunun işaretini kaldırıp tekrar dene.
+  * Fare hızlı ya da yavaşsa: oyunda SETTINGS'ten hassasiyeti değiştir.
+  * Oyun çöktüyse: oyunu kapat, programda ODADAN ÇIK'a bas, tekrar gir.
+
+MODU KALDIRMAK
+  Programın en altındaki "Modu kaldır" yazısına bas. Oyun ilk haline döner.
+  Modsuz, herkese açık sunuculara gireceksen de önce modu kaldır.

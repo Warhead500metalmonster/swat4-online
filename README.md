@@ -1,0 +1,69 @@
+<p align="center">
+  <img src="docs/banner.png" width="100%" alt="SWAT 4 Online: co-op with your Steam friends">
+</p>
+
+<p align="center"><b>English</b> &nbsp;·&nbsp; <a href="README.tr.md">Türkçe</a></p>
+
+**Play SWAT 4 online with your Steam friends, on a modern PC.** No VPN, no port forwarding, no IP addresses. One small program sets up the game, opens a room and connects everyone.
+
+<p align="center"><a href="../../releases/latest"><b>⬇ Download the latest version</b></a></p>
+
+> [!IMPORTANT]
+> **The game is not included.** Everyone needs their own copy of SWAT 4 Gold Edition. It is made for and tested with the GOG version.
+
+<p align="center"><img src="docs/program.png" width="420" alt="The SWAT 4 Online window"></p>
+
+## Install
+
+1. Install SWAT 4 and sign in to Steam.
+2. Download **SWAT4-Online.zip** from the [latest release](../../releases/latest) and extract it.
+3. Run **SWAT4-Online.exe**. If Windows says it "protected your PC", choose **More info → Run anyway**: the program isn't signed with a paid certificate.
+
+It finds the game by itself, and asks for the folder if it can't. The program's own interface is in Turkish; the buttons you need are below.
+
+## Play
+
+| | |
+|---|---|
+| **Host** | Press **ODA KUR**. In the game choose **HOST GAME**, set **Game Type** to **CO-OP**, leave it on **LAN** and press **START SERVER**. |
+| **Join** | Pick your friend's room from the list and press **KATIL**. The game opens and connects when the host is ready. |
+| **Alone** | Press **TEK BAŞIMA OYNA**. |
+
+Keep the program open while you play: the connection goes through it. Everyone in the room needs the mod.
+
+## What it does
+
+- **Steam rooms.** Game traffic travels over Steam's peer-to-peer network. Only people in your room can connect. Steam shows "Spacewar" while you play, because the program uses Valve's test app ID.
+- **Up to 10 players in co-op**, 16 in the other modes. The Stetchkov Syndicate expansion supports this by itself, so rooms use it by default.
+- **Widescreen done properly.** Your screen's resolution, with a wider field of view instead of a cropped picture. The usual `.ini` FOV setting does nothing in SWAT 4; this changes the value the game really uses.
+- **Readable text at 1440p and 4K.** Fonts are made larger with the game's own tools.
+- **Borderless window** that stays on the main monitor and doesn't minimize when you switch away. Can be turned off.
+- **Direct mouse input**, without the game's smoothing and slowing of small movements.
+- **Updates itself** from this page's releases when it starts, checked against a SHA-256 checksum, and never during a game.
+- **Removes cleanly.** Originals are backed up first, and **Modu kaldır** puts them back.
+
+## Good to know
+
+- Public servers reject modified files. Remove the mod before joining one.
+- This is new. Please report problems [here](../../issues), with a screenshot.
+
+## Building
+
+You need Windows, [LLVM](https://llvm.org) (for the 32-bit graphics bridge) and `steam_api64.dll` from the Steamworks SDK (one that exports `SteamAPI_SteamNetworkingSockets_SteamAPI_v013`), placed in `src`.
+
+```powershell
+sh src/derle-d3d9.sh     # d3d9.dll, the borderless bridge (from Git Bash)
+.\src\derle.ps1          # SWAT4-Online.exe, with the C# compiler that ships with Windows
+```
+
+| File | |
+|---|---|
+| `src/Steam.cs` | Steam lobby and the UDP tunnel |
+| `src/Yama.cs` | Finds, backs up, patches and restores the game |
+| `src/Guncelle.cs` | Updates |
+| `src/Pencere.cs` | The window |
+| `src/d3d9.c` | Borderless window and frame limiter |
+
+---
+
+<sub>Unofficial fan project. Not affiliated with or endorsed by Irrational Games, Sierra, Activision, GOG or Valve. SWAT 4 and its trademarks belong to their owners.</sub>

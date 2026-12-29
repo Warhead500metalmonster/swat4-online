@@ -1,0 +1,56 @@
+<p align="center">
+  <img src="docs/banner.png" width="100%" alt="SWAT 4 Online: Steam arkadaşlarınla co-op">
+</p>
+
+<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <b>Türkçe</b></p>
+
+**SWAT 4'ü modern bilgisayarda, Steam arkadaşlarınla online oyna.** VPN yok, port açmak yok, IP yazmak yok. Tek küçük program oyunu ayarlar, odayı kurar, herkesi bağlar.
+
+<p align="center"><a href="../../releases/latest"><b>⬇ Son sürümü indir</b></a></p>
+
+> [!IMPORTANT]
+> **Oyun içinde değil.** Herkesin kendi SWAT 4 Gold Edition'ı olmalı. GOG sürümü için yapıldı ve onunla denendi.
+
+<p align="center"><img src="docs/program.png" width="420" alt="SWAT 4 Online penceresi"></p>
+
+## Kurulum
+
+1. SWAT 4'ü kur, Steam'i aç.
+2. [Son sürümden](../../releases/latest) **SWAT4-Online.zip**'i indir, sağ tıkla, **Tümünü ayıkla** de.
+3. **SWAT4-Online.exe**'ye çift tıkla. Mavi uyarı çıkarsa **Ek bilgi → Yine de çalıştır**. Program ücretli sertifikayla imzalı olmadığı için çıkıyor.
+
+Oyunu kendisi bulur, bulamazsa klasörünü sorar.
+
+## Oynamak
+
+**Oda kuran**
+1. **ODA KUR**'a bas, oyun açılır.
+2. Oyunda **HOST GAME**'e gir.
+3. **Game Type**'ı **CO-OP** yap. **LAN** kalsın.
+4. **START SERVER**'a bas.
+
+**Katılan**
+1. Listeden arkadaşının odasını seç, **KATIL**'a bas.
+2. Bekle. Oda hazır olunca oyun kendisi açılıp bağlanır.
+
+Oynarken programı kapatma, bağlantı onun üstünden gider. Odadaki herkeste mod olmalı.
+
+## Neler yapıyor
+
+- **Steam odaları.** Oyun trafiği Steam üzerinden gider, yalnızca odandakiler bağlanabilir. Steam'de "Spacewar" yazması normaldir, Valve'ın deneme uygulaması kullanılıyor.
+- **Co-op'ta 10 kişi**, diğer modlarda 16. Stetchkov Syndicate ek paketi bunu kendisi destekliyor, odalar onunla açılır.
+- **Gerçek geniş ekran.** Ekranının çözünürlüğü, kırpılmamış geniş görüş açısı.
+- **2K ve 4K'da okunan yazılar.**
+- **Çerçevesiz pencere.** Ana ekranda kalır, başka pencereye geçince küçülmez. Kapatılabilir.
+- **Doğrudan fare.** Oyunun küçük hareketleri yavaşlatması ve yumuşatması kapalı.
+- **Kendini günceller.** Açılışta bu sayfadaki sürümlere bakar, dosyayı SHA-256 ile doğrular, oyun sırasında karışmaz.
+- **Temiz kaldırılır.** Önce yedek alır, **Modu kaldır** her şeyi geri koyar.
+
+## Bilmen gerekenler
+
+- Herkese açık sunucular değiştirilmiş dosyaları kabul etmez. Onlara girmeden önce modu kaldır.
+- Proje yeni. Sorun olursa ekran görüntüsüyle [buraya yaz](../../issues).
+
+---
+
+<sub>Resmi olmayan hayran projesi. Irrational Games, Sierra, Activision, GOG veya Valve ile bağlantısı yoktur. SWAT 4 ve markaları sahiplerine aittir.</sub>
