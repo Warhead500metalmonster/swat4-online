@@ -66,4 +66,12 @@ sh src/derle-d3d9.sh     # d3d9.dll, the borderless bridge (from Git Bash)
 
 ---
 
-<sub>Unofficial fan project. Not affiliated with or endorsed by Irrational Games, Sierra, Activision, GOG or Valve. SWAT 4 and its trademarks belong to their owners.</sub>
+## Legal
+
+- **License.** The code in this repository is under the [MIT License](LICENSE). It comes without any warranty.
+- **Not included in that license.** SWAT 4 itself, which isn't here at all, and Valve's `steam_api64.dll`, which is inside the released program and stays under Valve's own terms.
+- **Trademarks.** Unofficial fan project. Not affiliated with or endorsed by Irrational Games, Sierra, Activision, GOG or Valve. SWAT 4 and its trademarks belong to their owners.
+- **Privacy.** No analytics, ads or tracking.
+  - **Steam** carries the rooms and the game traffic. Friends see your Steam name and room, and Valve's own privacy policy applies. Depending on your Steam settings the connection can be direct, and then the other players' computers can see your IP address.
+  - **GitHub** is asked for the latest version at every start, and sees your IP address like any website.
+  - **On your PC**, settings and backups of the changed files stay in `%LOCALAPPDATA%\SWAT4Online` and the game's folder.
