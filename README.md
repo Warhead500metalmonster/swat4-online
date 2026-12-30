@@ -25,7 +25,7 @@ It finds the game by itself, and asks for the folder if it can't. The program's 
 
 | | |
 |---|---|
-| **Host** | Press **ODA KUR**. In the game choose **HOST GAME**, set **Game Type** to **CO-OP**, leave it on **LAN** and press **START SERVER**. |
+| **Host** | Press **ODA KUR**. In the game choose **HOST GAME**, set **Game Type** to **CO-OP** and press **START SERVER**. |
 | **Join** | Pick your friend's room from the list and press **KATIL**. The game opens and connects when the host is ready. |
 | **Alone** | Press **TEK BAŞIMA OYNA**. |
 
@@ -38,6 +38,8 @@ Keep the program open while you play: the connection goes through it. Everyone i
 - **Widescreen done properly.** Your screen's resolution, with a wider field of view instead of a cropped picture. The usual `.ini` FOV setting does nothing in SWAT 4; this changes the value the game really uses.
 - **Readable text at 1440p and 4K.** Fonts are made larger with the game's own tools.
 - **Borderless window** that stays on the main monitor and doesn't minimize when you switch away. Can be turned off.
+- **Walk while leaning.** Holding Q or E no longer stops you.
+- **Players don't block each other.** Walls, suspects and civilians still do.
 - **Direct mouse input**, without the game's smoothing and slowing of small movements.
 - **Updates itself** from this page's releases when it starts, checked against a SHA-256 checksum, and never during a game.
 - **Removes cleanly.** Originals are backed up first, and **Modu kaldır** puts them back.
@@ -62,7 +64,7 @@ sh src/derle-d3d9.sh     # d3d9.dll, the borderless bridge (from Git Bash)
 | `src/Yama.cs` | Finds, backs up, patches and restores the game |
 | `src/Guncelle.cs` | Updates |
 | `src/Pencere.cs` | The window |
-| `src/d3d9.c` | Borderless window and frame limiter |
+| `src/d3d9.c` | Borderless window, frame limiter, leaning and player collision |
 
 ---
 

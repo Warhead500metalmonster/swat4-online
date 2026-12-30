@@ -1,4 +1,4 @@
-// d3d9.dll koprusu: oyun tam ekran istediginde cercevesiz pencere acar.
+// Oyunun yanina konan kopru: cercevesiz pencere, egilirken yurume, oyuncular birbirine takilmaz.
 // Alt+Tab aninda calisir, ekran modu degismez. Cok yuksek Hz'de kare hizini 144'un altina boler.
 typedef unsigned int U; typedef int B; typedef void *P; typedef long H;
 #define W __stdcall
@@ -7,9 +7,9 @@ typedef struct { long l, t, r, b; } RECT;
 typedef struct { U boy; RECT ekran, is; U bayrak; } MONITORINFO;
 typedef struct { U w, h, fmt, adet, ms, msk, takas; P pencere; B pencereli, derin; U dfmt, bayrak, hz, aralik; } PP;
 I P W LoadLibraryW(const unsigned short *); I P W GetProcAddress(P, const char *); I U W GetSystemDirectoryW(unsigned short *, U); I U W GetModuleFileNameW(P, unsigned short *, U);
-I P W GetModuleHandleA(const char *); I B W GetModuleHandleExW(U, P, P *); I B W VirtualProtect(P, U, U, U *); I void W Sleep(U); I B W QueryPerformanceCounter(__int64 *); I B W QueryPerformanceFrequency(__int64 *);
+I U W GetFileAttributesA(const char *); I B W FlushInstructionCache(P, P, U); I P W GetModuleHandleA(const char *); I B W GetModuleHandleExW(U, P, P *); I B W VirtualProtect(P, U, U, U *); I void W Sleep(U); I B W QueryPerformanceCounter(__int64 *); I B W QueryPerformanceFrequency(__int64 *);
 I long W GetWindowLongW(P, int); I long W SetWindowLongW(P, int, long); I B W SetWindowPos(P, P, int, int, int, int, U);
-I P W MonitorFromPoint(__int64, U); I P W GetForegroundWindow(void); I B W ClipCursor(const RECT *); I B W GetMonitorInfoW(P, MONITORINFO *); I B W GetWindowRect(P, RECT *); I B W IsIconic(P); I B W ShowWindow(P, int); I long W DefWindowProcW(P, U, U, long); I long W CallWindowProcW(P, P, U, U, long);
+I P W MonitorFromPoint(__int64, U); I P W GetForegroundWindow(void); I B W ClipCursor(const RECT *); I B W GetMonitorInfoW(P, MONITORINFO *); I B W GetWindowRect(P, RECT *); I P W SetCursor(P); I B W IsIconic(P); I B W ShowWindow(P, int); I long W DefWindowProcW(P, U, U, long); I long W CallWindowProcW(P, P, U, U, long);
 I P W GetDC(P); I int W ReleaseDC(P, P); I int W GetDeviceCaps(P, int); I U W timeBeginPeriod(U); I void W DisableProcessWindowsGhosting(void);
 int _fltused = 1;
 
@@ -36,6 +36,8 @@ static P asilProc; static B tasiyor; static unsigned char basili[256];
 static long W Pencerem(P w, U m, U a, long b)
 {
     U i;
+    // Oyun kendi imlecini ciziyor; pencerede Windows'unki de ustune biniyordu.
+    if (m == 0x020 && cercevesiz && (b & 0xFFFF) == 1) { SetCursor(0); return 1; }
     if (tasiyor) return DefWindowProcW(w, m, a, b);     // bu boyut mesajlarini gorurse yeniden boyutlanip cokuyor
     if (m == 0x100 || m == 0x104) basili[a & 255] = 1;
     if (m == 0x101 || m == 0x105) basili[a & 255] = 0;
@@ -55,6 +57,8 @@ static B W Goster(P w, int k)
     return ShowWindow(w, k);
 }
 static B W Sinirla(const RECT *r) { return r && cercevesiz && GetForegroundWindow() != pencere ? 1 : ClipCursor(r); }
+
+static P W Imlec(P c) { return SetCursor(cercevesiz ? 0 : c); }     // oyun her fare hareketinde oku geri aciyor
 
 static B Ayni(const char *a, const char *b) { while (*a && *a == *b) a++, b++; return *a == *b; }
 static void Degistir(const char *modul, const char *ad_, P yeni)
@@ -77,7 +81,7 @@ static void Yerlestir(void)
     if (!pencere || IsIconic(pencere)) return;
     m.boy = sizeof m; if (!GetMonitorInfoW(MonitorFromPoint(0, 1), &m)) return;
     // Hep ana ekran; oynarken fare ikinci ekrana kacmaz.
-    if (GetForegroundWindow() == pencere) ClipCursor(&m.ekran);
+    if (GetForegroundWindow() == pencere) { ClipCursor(&m.ekran); SetCursor(0); }
     if ((P)GetWindowLongW(pencere, -4) != (P)Pencerem) asilProc = (P)SetWindowLongW(pencere, -4, (long)Pencerem);
     long s = GetWindowLongW(pencere, -16), y = (s & ~0x00CF0000L) | 0x80000000L;   // WS_OVERLAPPEDWINDOW -> WS_POPUP
     GetWindowRect(pencere, &r);
@@ -90,7 +94,7 @@ static void Yerlestir(void)
 
 static void Hazirla(PP *p, PP *eski)
 {
-    *eski = *p; cercevesiz = !p->pencereli;
+    *eski = *p; cercevesiz = !p->pencereli && GetFileAttributesA("tam-ekran.txt") == ~0u;     // dosyayi program koyar
     if (p->pencere) pencere = p->pencere;
     if (!cercevesiz) return;
     p->pencereli = 1; p->hz = 0;
@@ -141,6 +145,7 @@ static H W CreateDevice(P o, U ad, U tur, P odak, U dav, PP *p, P *cik)
         if (!kendim && GetModuleHandleExW(1 | 4, (P)Goster, &kendim)) 
         {
             Degistir("WinDrv.dll", "ShowWindow", (P)Goster); Degistir("Window.dll", "ShowWindow", (P)Goster);
+            Degistir("WinDrv.dll", "SetCursor", (P)Imlec); Degistir("Window.dll", "SetCursor", (P)Imlec);
             Degistir("WinDrv.dll", "ClipCursor", (P)Sinirla); Degistir("Window.dll", "ClipCursor", (P)Sinirla);
         }
     }
@@ -182,6 +187,56 @@ H W DDraw(P a, P b, P c)
     return asil ? asil(a, b, c) : (H)0x80004005;
 }
 
+// ---- Oynanis ----
+// Bellekte degistirilir: oyun dosyalari ayni kalir, sunucunun dosya denetimi bozulmaz.
+// Hareketi hem oyuncu hem oda sahibi hesapliyor; ikisinde de bu surum olmali.
+static P (__cdecl *nesneBul)(P, P, const unsigned short *, B);
+static B (__thiscall *turu)(const void *, P);
+static P sinifTuru, oyuncu;
+static B (__thiscall *asilEngel)(const void *, const void *);
+
+// AActor::IsBlockedBy: iki taraf da oyuncuysa engel yok. Duvar, supheli, rehine ayni.
+static B __fastcall Engel(const void *bu, P bos, const void *diger)
+{
+    static U sayac;
+    if (!oyuncu && !(sayac++ & 255)) oyuncu = nesneBul(sinifTuru, (P)-1, L"SwatPlayer", 1);
+    if (oyuncu && bu && diger && turu(bu, oyuncu) && turu(diger, oyuncu)) return 0;
+    return asilEngel(bu, diger);
+}
+
+static void Yama(unsigned char *yer, const unsigned char *yeni, int n)
+{
+    U k; int i;
+    VirtualProtect(yer, n, 0x40, &k); for (i = 0; i < n; i++) ((volatile unsigned char *)yer)[i] = yeni[i]; VirtualProtect(yer, n, k, &k);
+    FlushInstructionCache((P)-1, yer, n);
+}
+
+// Disari acilan isim bir "jmp" sicramasi; motorun kendisi de hep onun uzerinden cagiriyor.
+static unsigned char *Hedef(unsigned char *s) { return s && *s == 0xE9 ? s + 5 + *(int *)(s + 1) : 0; }
+
+static void Oynanis(void)
+{
+    static const unsigned char gec[] = { 0xEB }, bos[] = { 0x90, 0x90, 0x90, 0x90, 0x90, 0x90 };
+    P motor = GetModuleHandleA("Engine.dll"), cekirdek = GetModuleHandleA("Core.dll"); if (!motor || !cekirdek) return;
+    unsigned char *y = Hedef(GetProcAddress(motor, "?physWalking@APawn@@QAEXMH@Z"));
+    int i;
+    // mov al,[esi+LeanState]; test al,al; ... Basta hizi sifirliyor, sonra basamak ve zemin adimlarini atliyor.
+    if (y) for (i = 0; i < 0xC00; i++)
+    {
+        unsigned char *p = y + i;
+        if (p[0] != 0x8A || p[1] != 0x86 || *(U *)(p + 2) != 0x3E9 || p[6] != 0x84 || p[7] != 0xC0) continue;
+        if (p[8] == 0x74 && p[9] == 0x0C) Yama(p + 8, gec, 1);
+        else if (p[8] == 0x0F && p[9] == 0x85) Yama(p + 8, bos, 6);
+    }
+    unsigned char *s = (unsigned char *)GetProcAddress(motor, "?IsBlockedBy@AActor@@QBEHPBV1@@Z"), *asil = Hedef(s);
+    nesneBul = (P (__cdecl *)(P, P, const unsigned short *, B))GetProcAddress(cekirdek, "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@PBGH@Z");
+    turu = (B (__thiscall *)(const void *, P))GetProcAddress(cekirdek, "?IsA@UObject@@QBEHPAVUClass@@@Z");
+    P (__cdecl *tur)(void) = (P (__cdecl *)(void))GetProcAddress(cekirdek, "?StaticClass@UClass@@SAPAV1@XZ");
+    if (!asil || !nesneBul || !turu || !tur) return;
+    sinifTuru = tur(); asilEngel = (B (__thiscall *)(const void *, const void *))asil;
+    int fark = (int)((unsigned char *)Engel - s - 5); Yama(s + 1, (unsigned char *)&fark, 4);
+}
+
 B W DllMain(P modul, U neden, P c)
 {
     if (neden == 1)
@@ -190,6 +245,7 @@ B W DllMain(P modul, U neden, P c)
         if (n < 9 || n >= 580 || (y[n - 9] | 32) != 'd') return 1;     // sonu "ddraw.dll" degilse
         for (i = n - 9; (y[i] = *ad); i++, ad++);
         LoadLibraryW(y);
+        Oynanis();
     }
     return 1;
 }

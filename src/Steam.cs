@@ -226,7 +226,7 @@ class Baglanti
     {
         if (!ok) { yazi = "Oda açılamadı. Steam çevrimdışı olabilir."; return; }
         lobi = l; sahip = true; sahipId = ben; Dinle();
-        Yaz("s4o", "1"); Yaz("ek", ek ? "1" : "0"); Yaz("hazir", "0");
+        Yaz("s4o", "1"); Yaz("surum", Uyum); Yaz("ek", ek ? "1" : "0"); Yaz("hazir", "0");
         yazi = ""; UyeleriOku(); Yenile();
     }
 
@@ -237,6 +237,7 @@ class Baglanti
         lobi = l; sahip = false;
         sahipId = Api.SteamAPI_ISteamMatchmaking_GetLobbyOwner(lobiler, l);
         if (Oku(l, "s4o") != "1") { Ayril_(); yazi = "Bu bir SWAT 4 odası değil."; return; }
+        if (Oku(l, "surum") != Uyum) { Ayril_(); yazi = "Oda sahibiyle sürümünüz farklı. İkiniz de programı kapatıp açın, kendini günceller."; return; }
         ek = Oku(l, "ek") == "1";
         yerelPort = Port;
         try { SoketAc(); }
@@ -255,6 +256,8 @@ class Baglanti
         return s;
     }
 
+    // Hareketi iki taraf da hesapliyor; oynanis degisince (1.x) surumler karisirsa oyuncular geri ziplar.
+    static readonly string Uyum = Guncelle.Surum.ToString(2);
     void Yaz(string k, string v) { Api.SteamAPI_ISteamMatchmaking_SetLobbyData(lobiler, lobi, Api.Z(k), Api.Z(v)); }
     string Oku(ulong l, string k) { return Api.Metin(Api.SteamAPI_ISteamMatchmaking_GetLobbyData(lobiler, l, Api.Z(k))); }
 

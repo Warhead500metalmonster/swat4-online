@@ -17,7 +17,7 @@ KURULUM (bir kere)
 ODA KURACAK KİŞİ
   1. ODA KUR'a bas. Oyun açılır.
   2. Oyunda: HOST GAME > modu ve haritayı seç > START SERVER.
-     Hep beraber görev için modu CO-OP yap. LAN seçili kalsın.
+     Hep beraber görev için modu CO-OP yap.
   3. Alt+Tab ile programa dön, arkadaşını seç, DAVET ET'e bas.
      (Davet şart değil, odan arkadaşlarının listesinde zaten görünür.)
 
@@ -32,6 +32,7 @@ DİKKAT
   * Herkes bu modu kullanmalı. Modsuz biri "invalid content" hatası alır.
   * Steam'de "Spacewar oynuyor" yazması normaldir.
   * Program açılışta kendini günceller, tekrar indirmen gerekmez.
+  * Odadaki herkesin sürümü aynı olmalı. Farklıysa programı kapatıp açın.
   * Co-op en fazla 10 kişi, diğer modlar 16 kişi.
 
 SORUN ÇIKARSA

@@ -26,7 +26,7 @@ Oyunu kendisi bulur, bulamazsa klasörünü sorar.
 **Oda kuran**
 1. **ODA KUR**'a bas, oyun açılır.
 2. Oyunda **HOST GAME**'e gir.
-3. **Game Type**'ı **CO-OP** yap. **LAN** kalsın.
+3. **Game Type**'ı **CO-OP** yap.
 4. **START SERVER**'a bas.
 
 **Katılan**
@@ -42,6 +42,8 @@ Oynarken programı kapatma, bağlantı onun üstünden gider. Odadaki herkeste m
 - **Gerçek geniş ekran.** Ekranının çözünürlüğü, kırpılmamış geniş görüş açısı.
 - **2K ve 4K'da okunan yazılar.**
 - **Çerçevesiz pencere.** Ana ekranda kalır, başka pencereye geçince küçülmez. Kapatılabilir.
+- **Eğilirken yürüme.** Q ya da E basılıyken durmazsın.
+- **Oyuncular birbirine takılmaz.** Duvarlar, şüpheliler ve siviller aynı.
 - **Doğrudan fare.** Oyunun küçük hareketleri yavaşlatması ve yumuşatması kapalı.
 - **Kendini günceller.** Açılışta bu sayfadaki sürümlere bakar, dosyayı SHA-256 ile doğrular, oyun sırasında karışmaz.
 - **Temiz kaldırılır.** Önce yedek alır, **Modu kaldır** her şeyi geri koyar.

@@ -11,7 +11,7 @@ using System.Threading;
 using System.Windows.Forms;
 
 [assembly: AssemblyTitle("SWAT 4 Online")]
-[assembly: AssemblyVersion("1.1.2.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
 
 class Pencere : Form
 {
@@ -83,7 +83,7 @@ class Pencere : Form
         string y = d.Yazi;
         if (y == "" && d.OdaVar && d.OdaSahibi)
             y = d.SunucuHazir ? "Hazır! Arkadaşların şimdi girebilir.\nOdadakiler: " + string.Join(", ", d.Uyeler)
-              : "Oyunda HOST GAME'e bas, modu CO-OP yap, START SERVER'a bas. (LAN seçili kalsın.)\nOdadakiler: " + string.Join(", ", d.Uyeler);
+              : "Oyunda HOST GAME'e bas, modu CO-OP yap, START SERVER'a bas.\nOdadakiler: " + string.Join(", ", d.Uyeler);
         else if (y == "" && d.OdaVar)
             y = !d.SunucuHazir ? d.Sahip + " haritayı başlatınca oyun kendiliğinden açılacak. Bekle."
               : acik ? "Oyuna bağlanılıyor. Bu pencereyi kapatma, simge durumuna küçült." : "Oyun kapandı. Yeniden girmek için odadan çıkıp tekrar katıl.";

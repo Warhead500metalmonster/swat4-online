@@ -73,7 +73,7 @@ static class Yama
             if (!File.Exists(s.ExeYolu(oyun))) continue;
             string sys = s.Sys(oyun);
             foreach (var f in new[] { "Engine.u", "Packages.md5", "SwatEquipment.ini", "SwatGUIState.ini", "DefSwatGUIState.ini", "Default.ini", s.Ini,
-                                      "User.ini", "DefUser.ini", "GuiBase.ini", "d3d9.dll", "ddraw.dll",
+                                      "User.ini", "DefUser.ini", "GuiBase.ini", "SwatGui.ini", "d3d9.dll", "ddraw.dll", "tam-ekran.txt",
                                       "UCC.ini", "UCCUser.ini", "UCC.log" })
                 Yedekle(oyun, s, f);
 
@@ -106,11 +106,15 @@ static class Yama
             // Bu dosya sunucuda denetlenir; icerik ekrana gore degil, herkeste ayni degisir.
             IniDuzelt(Path.Combine(sys, "GuiBase.ini"), t => t.Replace("=SwatFonts.pix1600x1200", "=" + YaziPaketi + ".pix1600x1200").Replace("=SwatFonts.pixbd1600x1200", "=" + YaziPaketi + ".pixbd1600x1200"));
 
-            // Ayni kopru iki adla konur (bkz. d3d9.c). Kullanicinin kendi dosyasi (ReShade vb.) varsa ikisine de dokunma.
-            string[] kopru = { "d3d9.dll", "ddraw.dll" };
-            if (!Array.Exists(kopru, k => File.Exists(YedekYolu(oyun, s, k))))
-                foreach (var k in kopru)
-                    if (cercevesiz) Yaz(Path.Combine(sys, k), Kaynak("d3d9.dll")); else File.Delete(Path.Combine(sys, k));
+            // LAN/Internet kutusu ekranin disina: "Internet" kapanmis GameSpy icin CD anahtari sorup oda actirmiyor.
+            IniDuzelt(Path.Combine(sys, "SwatGui.ini"), t => Regex.Replace(t, @"(?m)^(\[SwatServerSetup(?:Menu|QuickPanel)_mp_lannet(?:combo|label)\]\r?\n(?:Caption=[^\n]*\n)?WinTop=)[\d.]+", "${1}3.000000"));
+
+            // Ayni kopru iki adla konur (bkz. d3d9.c). Kullanicinin kendi dosyasi (ReShade vb.) varsa ona dokunma.
+            // Oynanis degisiklikleri herkeste ayni olmali: kopru hep kurulur, cercevesiz pencere ayrica kapanir.
+            foreach (var k in new[] { "d3d9.dll", "ddraw.dll" })
+                if (!File.Exists(YedekYolu(oyun, s, k))) Yaz(Path.Combine(sys, k), Kaynak("d3d9.dll"));
+            string tam = Path.Combine(sys, "tam-ekran.txt");
+            if (cercevesiz) File.Delete(tam); else File.WriteAllText(tam, "");
         }
         YaziYap(oyun, boy);
     }
@@ -290,6 +294,8 @@ static class Yama
     {
         if (!Regex.IsMatch(t, @"(?m)^ScreenResolutionChoices=" + coz + @"\s*$"))
             t = new Regex(@"(?m)^ScreenResolutionChoices=1600x1200[^\r\n]*").Replace(t, m => m.Value + "\r\nScreenResolutionChoices=" + coz, 1);
+        // Onceden "Internet" secilmisse geri al (bkz. SwatGui.ini).
+        t = Degis(t, "SwatGame.ServerSettings", "bLAN", "True");
         t = Regex.Replace(t, @"(?m)^NetSpeedSelection=2(?=\r?$)", "NetSpeedSelection=3");     // menudeki LAN/T1
         t = Regex.Replace(t, @"(?m)^NetworkConnectionSpeeds=15000(?=\r?$)", "NetworkConnectionSpeeds=30000");
         if (!string.IsNullOrEmpty(oyuncu))
