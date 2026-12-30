@@ -63,7 +63,7 @@ sh src/derle-d3d9.sh     # d3d9.dll, the borderless bridge (from Git Bash)
 | `src/Steam.cs` | Steam lobby and the UDP tunnel |
 | `src/Yama.cs` | Finds, backs up, patches and restores the game |
 | `src/Guncelle.cs` | Updates |
-| `src/Pencere.cs` | The window |
+| `src/Pencere.cs`, `src/Tasarim.cs` | The window and its look |
 | `src/d3d9.c` | Borderless window, frame limiter, leaning and player collision |
 
 ---
@@ -71,7 +71,7 @@ sh src/derle-d3d9.sh     # d3d9.dll, the borderless bridge (from Git Bash)
 ## Legal
 
 - **License.** The code in this repository is under the [MIT License](LICENSE). It comes without any warranty.
-- **Not included in that license.** SWAT 4 itself, which isn't here at all, and Valve's `steam_api64.dll`, which is inside the released program and stays under Valve's own terms.
+- **Not included in that license.** SWAT 4 itself, which isn't here at all, and Valve's `steam_api64.dll`, which is inside the released program and stays under Valve's own terms. The window's background picture (`src/arka.jpg`) isn't included either and belongs to its owner.
 - **Trademarks.** Unofficial fan project. Not affiliated with or endorsed by Irrational Games, Sierra, Activision, GOG or Valve. SWAT 4 and its trademarks belong to their owners.
 - **Privacy.** No analytics, ads or tracking.
   - **Steam** carries the rooms and the game traffic. Friends see your Steam name and room, and Valve's own privacy policy applies. Depending on your Steam settings the connection can be direct, and then the other players' computers can see your IP address.

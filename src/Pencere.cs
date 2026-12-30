@@ -11,16 +11,16 @@ using System.Threading;
 using System.Windows.Forms;
 
 [assembly: AssemblyTitle("SWAT 4 Online")]
-[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.2.1.0")]
 
 class Pencere : Form
 {
-    static readonly Color Zemin = Color.FromArgb(24, 27, 32), Kutu = Color.FromArgb(38, 43, 51), Mavi = Color.FromArgb(47, 111, 208), Yesil = Color.FromArgb(46, 139, 87);
     readonly Baglanti bag = new Baglanti();
-    readonly Label baslik = new Label(), bilgi = new Label(), listeBaslik = new Label();
+    readonly Label baslik = new Label(), bilgi = new Label(), listeBaslik = new Label(), bos = new Label();
     readonly Button kur, katil, tek, ayril, geri, davet;
-    readonly ListBox liste = new ListBox();
-    readonly CheckBox anaOyun = new CheckBox(), cerceve = new CheckBox();
+    readonly Liste liste = new Liste();
+    readonly Kutucuk anaOyun = new Kutucuk("Eski ana oyunu aç (en fazla 5 kişilik co-op)"), cerceve = new Kutucuk("Çerçevesiz pencere (Alt+Tab sorunsuz)");
+    Durum ornek; Durum Simdi { get { return ornek ?? bag.Son; } }     // ornek: --resim icin
     readonly System.Windows.Forms.Timer saat = new System.Windows.Forms.Timer { Interval = 500 };
     string oyun; Process oyunIslemi; bool oyunuBekliyor, odadaydi; string listeAnahtari = "";
 
@@ -31,30 +31,30 @@ class Pencere : Form
     Pencere(string o)
     {
         oyun = o;
-        Text = "SWAT 4 Online " + Guncelle.SurumYazisi; ClientSize = new Size(560, 600); BackColor = Zemin; ForeColor = Color.White;
-        Font = new Font("Segoe UI", 11); FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false; StartPosition = FormStartPosition.CenterScreen;
+        Text = "SWAT 4 Online " + Guncelle.SurumYazisi; AutoScaleMode = AutoScaleMode.None; ClientSize = new Size(Tema.P(Tema.En), Tema.P(Tema.Boy)); BackColor = Tema.Panel; ForeColor = Tema.Beyaz;
+        FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false; StartPosition = FormStartPosition.CenterScreen; DoubleBuffered = true;
+        BackgroundImage = Tema.ArkaPlan(); BackgroundImageLayout = ImageLayout.None;
         try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch (Exception) { }
-        baslik.SetBounds(20, 14, 520, 30); baslik.Font = new Font("Segoe UI", 14, FontStyle.Bold);
-        bilgi.SetBounds(20, 46, 520, 92); bilgi.ForeColor = Color.Gainsboro;
-        kur = Dugme("ODA KUR", 20, 146, 255, 64, Mavi, () => bag.OdaKur(!anaOyun.Checked));
-        tek = Dugme("TEK BAŞIMA OYNA", 285, 146, 255, 64, Kutu, () => Baslat(!anaOyun.Checked, null));
-        ayril = Dugme("ODADAN ÇIK", 20, 146, 520, 64, Color.FromArgb(150, 52, 52), Cik);
-        anaOyun.SetBounds(24, 216, 516, 28); anaOyun.Text = "Eski ana oyunu aç (en fazla 5 kişilik co-op)"; anaOyun.ForeColor = Color.Silver;
-        cerceve.SetBounds(24, 242, 516, 28); cerceve.Text = "Çerçevesiz pencere (borderless, Alt+Tab sorunsuz)"; cerceve.ForeColor = Color.Silver;
+        Yazi(baslik, 24, 30, Tema.Metin(21, FontStyle.Bold), Tema.Beyaz);
+        Yazi(bilgi, 58, 80, Tema.Metin(13.5), Tema.Soluk);
+        kur = Koy("ODA KUR", 144, 54, Tur.Ana, () => bag.OdaKur(!anaOyun.Checked));
+        tek = Koy("TEK BAŞIMA OYNA", 206, 44, Tur.Ikinci, () => Baslat(!anaOyun.Checked, null));
+        ayril = Koy("ODADAN ÇIK", 144, 54, Tur.Tehlike, Cik);
+        Yazi(listeBaslik, 266, 22, Tema.Metin(13.5, FontStyle.Bold), Tema.Beyaz);
+        Yer(liste, 292, 136);
+        Yazi(bos, 304, 60, Tema.Metin(13.5), Tema.Soluk); bos.BackColor = Tema.Kutu; bos.Left += Tema.P(14); bos.Width -= Tema.P(28);
+        katil = Koy("KATIL", 438, 48, Tur.Ana, SeciliyeKatil);
+        davet = Koy("DAVET ET", 438, 48, Tur.Ana, SeciliyiDavetEt);
+        Yer(cerceve, 500, 24); Yer(anaOyun, 526, 24);
         cerceve.Checked = !File.Exists(TamEkran); cerceve.CheckedChanged += (s, e) => { if (cerceve.Checked) File.Delete(TamEkran); else File.WriteAllText(TamEkran, ""); };
-        listeBaslik.SetBounds(20, 278, 520, 26); listeBaslik.Font = new Font("Segoe UI", 11, FontStyle.Bold);
-        liste.SetBounds(20, 306, 520, 174); liste.BackColor = Kutu; liste.ForeColor = Color.White; liste.BorderStyle = BorderStyle.None; liste.Font = new Font("Segoe UI", 12); liste.IntegralHeight = false;
-        katil = Dugme("KATIL", 20, 490, 520, 56, Yesil, SeciliyeKatil);
-        davet = Dugme("DAVET ET", 20, 490, 520, 56, Yesil, SeciliyiDavetEt);
-        geri = Dugme("Modu kaldır (oyunu eski haline getir)", 20, 556, 520, 32, Zemin, Kaldir);
-        geri.Font = new Font("Segoe UI", 9); geri.ForeColor = Color.Silver;
-        Controls.AddRange(new Control[] { baslik, bilgi, kur, tek, ayril, anaOyun, cerceve, listeBaslik, liste, katil, davet, geri });
+        geri = Koy("Modu kaldır (oyunu eski haline getir)", 562, 22, Tur.Yazi, Kaldir);
+        Controls.AddRange(new Control[] { baslik, bilgi, kur, tek, ayril, listeBaslik, bos, liste, katil, davet, cerceve, anaOyun, geri });
         if (!File.Exists(Surum.Ek.ExeYolu(oyun))) { anaOyun.Checked = true; anaOyun.Enabled = false; }
         if (!File.Exists(Surum.Ana.ExeYolu(oyun))) anaOyun.Enabled = false;
         liste.DoubleClick += (s, e) => { if (bag.Son.OdaVar) SeciliyiDavetEt(); else SeciliyeKatil(); };
         bag.DavetGeldi = l => BeginInvoke((Action)(() => { if (OyunAcik()) Uyar("Önce açık olan oyunu kapat, sonra davete tekrar bas."); else { bag.Katil(l); Activate(); } }));
         saat.Tick += (s, e) => Tazele();
-        Shown += (s, e) => { bag.Basla(); saat.Start(); Tazele(); };
+        Shown += (s, e) => { if (ornek == null) { bag.Basla(); saat.Start(); } Tazele(); };
         FormClosing += (s, e) =>
         {
             if (bag.Son.OdaVar && OyunAcik() && MessageBox.Show("Oyun sürüyor. Bu pencere kapanırsa bağlantı kopar. Kapatılsın mı?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.No) { e.Cancel = true; return; }
@@ -62,19 +62,18 @@ class Pencere : Form
         };
     }
 
-    Button Dugme(string y, int x, int yy, int w, int h, Color c, Action a)
-    {
-        var b = new Button { Text = y, BackColor = c, ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI", 13, FontStyle.Bold), UseMnemonic = false };
-        b.SetBounds(x, yy, w, h); b.FlatAppearance.BorderSize = 0; b.Click += (s, e) => a(); return b;
-    }
+    protected override void OnHandleCreated(EventArgs e) { base.OnHandleCreated(e); Tema.KoyuBaslik(Handle); }
+    static void Yer(Control c, int y, int h) { c.SetBounds(Tema.P(674), Tema.P(y), Tema.P(342), Tema.P(h)); }
+    static void Yazi(Label l, int y, int h, Font f, Color c) { Yer(l, y, h); l.Font = f; l.ForeColor = c; l.BackColor = Tema.Panel; l.UseMnemonic = false; l.UseCompatibleTextRendering = false; l.Left -= Tema.P(3); }
+    static Button Koy(string yazi, int y, int h, Tur t, Action a) { var b = new Dugme(yazi, t, a); Yer(b, y, h); return b; }
     void Uyar(string s) { MessageBox.Show(this, s, Text, MessageBoxButtons.OK, MessageBoxIcon.Information); }
     bool OyunAcik() { try { return oyunIslemi != null && !oyunIslemi.HasExited; } catch (InvalidOperationException) { return false; } }
     void Cik() { oyunuBekliyor = false; bag.Ayril(); }
 
     void Tazele()
     {
-        var d = bag.Son; bool acik = OyunAcik();
-        if (d.OdaVar && !odadaydi) { odadaydi = true; if (d.OdaSahibi) Baslat(d.Ek, null); else oyunuBekliyor = true; }
+        var d = Simdi; bool acik = OyunAcik();
+        if (ornek == null && d.OdaVar && !odadaydi) { odadaydi = true; if (d.OdaSahibi) Baslat(d.Ek, null); else oyunuBekliyor = true; }
         if (!d.OdaVar) { odadaydi = false; oyunuBekliyor = false; }
         if (oyunuBekliyor && d.SunucuHazir && !OyunAcik()) { oyunuBekliyor = false; Baslat(d.Ek, "127.0.0.1:" + Baglanti.Port); }
         acik = OyunAcik();
@@ -87,16 +86,20 @@ class Pencere : Form
         else if (y == "" && d.OdaVar)
             y = !d.SunucuHazir ? d.Sahip + " haritayı başlatınca oyun kendiliğinden açılacak. Bekle."
               : acik ? "Oyuna bağlanılıyor. Bu pencereyi kapatma, simge durumuna küçült." : "Oyun kapandı. Yeniden girmek için odadan çıkıp tekrar katıl.";
-        else if (y == "") y = "Oda kur, arkadaşlarını davet et. Ya da aşağıdan arkadaşının odasını seçip KATIL'a bas.\nCo-op 10 kişiye, diğer modlar 16 kişiye kadar. Açılan odalar kendiliğinden listelenir.";
+        else if (y == "") y = "Oda kur ya da aşağıdan arkadaşının odasını seçip KATIL'a bas. Co-op 10, diğer modlar 16 kişiye kadar.";
         bilgi.Text = y;
 
-        bool bos = d.Bagli && !d.OdaVar;
+        bool hazir = d.Bagli && !d.OdaVar;
         kur.Visible = tek.Visible = anaOyun.Visible = !d.OdaVar; cerceve.Enabled = !acik; ayril.Visible = d.OdaVar;
-        kur.Enabled = bos && !acik; tek.Enabled = !acik; geri.Enabled = !acik && !d.OdaVar;
-        katil.Visible = !d.OdaVar; davet.Visible = d.OdaVar; katil.Enabled = bos && !acik && liste.SelectedItem != null; davet.Enabled = liste.SelectedItem != null;
+        kur.Enabled = hazir && !acik; tek.Enabled = !acik; geri.Enabled = !acik && !d.OdaVar;
+        katil.Visible = !d.OdaVar; davet.Visible = d.OdaVar; katil.Enabled = hazir && !acik && liste.SelectedItem != null; davet.Enabled = liste.SelectedItem != null;
+        int ust = d.OdaVar ? 216 : 266;     // odadayken TEK BASIMA OYNA yok, yeri listeye kalir
+        if (listeBaslik.Top != Tema.P(ust)) { Yer(listeBaslik, ust, 22); Yer(liste, ust + 26, 402 - ust); bos.Top = Tema.P(ust + 38); }
         listeBaslik.Text = d.OdaVar ? "Çevrimiçi arkadaşların (seç ve davet et)" : "Arkadaşlarının açık odaları";
         var s = d.OdaVar ? d.Cevrimici.Select(k => new Satir { Id = k.Id, Yazi = k.Ad }).ToList()
                          : d.Odalar.Select(o => new Satir { Id = o.Lobi, Yazi = o.Ad + "  -  " + (o.Ek ? Surum.Ek : Surum.Ana).Ad }).ToList();
+        bos.Visible = s.Count == 0;
+        bos.Text = !d.Bagli ? "" : d.OdaVar ? "Şu an çevrimiçi arkadaşın yok." : "Şu an açık oda yok. Bir arkadaşın oda kurunca burada çıkar.";
         string anahtar = d.OdaVar + "|" + string.Join("|", s.Select(q => q.Id + q.Yazi));
         if (anahtar == listeAnahtari) return;
         listeAnahtari = anahtar;
@@ -188,18 +191,19 @@ class Pencere : Form
     static int Main(string[] a)
     {
         if (a.Length > 0 && a[0] == "--baslatici") return Baslatici();
-        // Test komutlari: --yama <oyun> [en boy hz [tam]] | --geri <oyun> | --dongu <saniye> | --izle <surec no>
+        // Test komutlari: --yama <oyun> [en boy hz [tam]] | --geri <oyun> | --dongu <saniye> | --izle <surec no> | --resim <dosya> <0-3> [olcek %]
         if (a.Length > 1 && a[0] == "--yama") { if (a.Length > 4) Yama.Uygula(a[1], "Test", a.Length < 6, int.Parse(a[2]), int.Parse(a[3]), int.Parse(a[4])); else Yama.Uygula(a[1], "Test"); return 0; }
         if (a.Length > 1 && a[0] == "--geri") { Yama.GeriAl(a[1]); return 0; }
         if (a.Length > 1 && a[0] == "--izle") { Donma.Izle(int.Parse(a[1])); Thread.Sleep(60000); return File.Exists(Donma.Dosya) ? 0 : 2; }
         if (a.Length > 1 && a[0] == "--dongu") return Dongu(int.Parse(a[1]));
+        if (a.Length > 2 && a[0] == "--resim") return Resim(a[1], int.Parse(a[2]), a.Length > 3 ? int.Parse(a[3]) / 100f : 0);
         bool ilk;
         bool guncellendi = a.Length > 0 && a[0] == "--guncellendi";     // onceki kopya kapanana kadar bekle
         using (var kilit = new Mutex(false, "SWAT4Online_tek"))
         {
             try { ilk = kilit.WaitOne(guncellendi ? 10000 : 0); } catch (AbandonedMutexException) { ilk = true; }
             if (!ilk) { MessageBox.Show("SWAT 4 Online zaten açık.", "SWAT 4 Online"); return 1; }
-            Application.EnableVisualStyles();
+            Application.EnableVisualStyles(); Tema.Hazirla();
             if (!guncellendi && Guncelle.Dene()) return 0;     // Steam ve oyun acilmadan once
             YardimciAc();
             string oyun = Yama.OyunuBul();
@@ -214,6 +218,25 @@ class Pencere : Form
             }
             Yama.OyunuKaydet(oyun);
             Application.Run(new Pencere(oyun));
+        }
+        return 0;
+    }
+
+    // Steam'e baglanmadan pencerenin goruntusunu uydurma kisilerle kaydeder. 0: bos, 1: oda listesi, 2: odadayken, 3: baglanirken
+    static int Resim(string dosya, int hal, float olcek)
+    {
+        Application.EnableVisualStyles(); Tema.Hazirla(olcek);
+        var d = new Durum(); if (hal != 3) { d.Bagli = true; d.Ad = "Memur"; d.Yazi = ""; }
+        if (hal == 1) for (int i = 1; i < 3; i++) d.Odalar.Add(new Oda { Lobi = (ulong)i, Ad = "Arkadaş " + i, Ek = true });
+        if (hal == 2) { d.OdaVar = d.OdaSahibi = d.SunucuHazir = true; for (int i = 1; i < 8; i++) { d.Uyeler.Add("Oyuncu " + i); d.Cevrimici.Add(new Kisi { Id = (ulong)i, Ad = "Arkadaş " + i }); } }
+        using (var p = new Pencere(Yama.OyunuBul() ?? "") { ornek = d, ShowInTaskbar = false })
+        {
+            p.Shown += (s, e) =>
+            {
+                if (p.liste.Items.Count > 0) { p.liste.SelectedIndex = 0; p.Tazele(); }
+                var t = new System.Windows.Forms.Timer { Interval = 700 }; t.Tick += (x, y) => { t.Stop(); Tema.Kaydet(p, dosya); p.Close(); }; t.Start();
+            };
+            Application.Run(p);
         }
         return 0;
     }

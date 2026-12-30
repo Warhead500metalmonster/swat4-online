@@ -58,7 +58,7 @@ Oynarken programı kapatma, bağlantı onun üstünden gider. Odadaki herkeste m
 ## Yasal
 
 - **Lisans.** Bu depodaki kod [MIT Lisansı](LICENSE) ile sunulur. Hiçbir garanti verilmez.
-- **Bu lisansa dahil olmayanlar.** Burada hiç bulunmayan SWAT 4'ün kendisi ve yayınlanan programın içindeki, Valve'ın kendi şartlarına tabi `steam_api64.dll`.
+- **Bu lisansa dahil olmayanlar.** Burada hiç bulunmayan SWAT 4'ün kendisi ve yayınlanan programın içindeki, Valve'ın kendi şartlarına tabi `steam_api64.dll`. Penceredeki arka plan resmi (`src/arka.jpg`) de dahil değil, sahibine aittir.
 - **Markalar.** Resmi olmayan hayran projesi. Irrational Games, Sierra, Activision, GOG veya Valve ile bağlantısı yoktur, onlar tarafından desteklenmez. SWAT 4 ve markaları sahiplerine aittir.
 - **Gizlilik.** Analiz, reklam ve takip yoktur.
   - **Steam** odaları ve oyun trafiğini taşır. Arkadaşların Steam adını ve odanı görür, Valve'ın gizlilik politikası geçerlidir. Steam ayarlarına göre bağlantı doğrudan kurulabilir, o zaman diğer oyuncuların bilgisayarları IP adresini görebilir.
