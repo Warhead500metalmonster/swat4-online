@@ -11,7 +11,7 @@ using System.Threading;
 using System.Windows.Forms;
 
 [assembly: AssemblyTitle("SWAT 4 Online")]
-[assembly: AssemblyVersion("1.1.1.0")]
+[assembly: AssemblyVersion("1.1.2.0")]
 
 class Pencere : Form
 {
@@ -125,6 +125,7 @@ class Pencere : Form
             string ad = Yama.TemizAd(bag.Son.Bagli ? bag.Son.Ad : Environment.UserName);
             Yama.Uygula(oyun, ad, cerceve.Checked);
             oyunIslemi = OyunAc(oyun, s, adres, ad);
+            Donma.Izle(oyunIslemi.Id);
         }
         catch (Exception e) { Cik(); Hata(e); }
     }
@@ -178,7 +179,7 @@ class Pencere : Form
         if (e is UnauthorizedAccessException)
         {
             if (MessageBox.Show(this, "Oyun klasörüne yazmak için yönetici izni gerekiyor. Program yeniden açılsın mı?", Text, MessageBoxButtons.YesNo) != DialogResult.Yes) return;
-            try { Process.Start(new ProcessStartInfo(Application.ExecutablePath) { Verb = "runas" }); Close(); } catch (Win32Exception) { }
+            try { Process.Start(new ProcessStartInfo(Application.ExecutablePath, "--guncellendi") { Verb = "runas" }); Close(); } catch (Win32Exception) { }
         }
         else Uyar("Olmadı: " + e.Message);
     }
@@ -187,12 +188,13 @@ class Pencere : Form
     static int Main(string[] a)
     {
         if (a.Length > 0 && a[0] == "--baslatici") return Baslatici();
-        // Test komutlari: --yama <oyun> [en boy hz [tam]] | --geri <oyun> | --dongu <saniye>
+        // Test komutlari: --yama <oyun> [en boy hz [tam]] | --geri <oyun> | --dongu <saniye> | --izle <surec no>
         if (a.Length > 1 && a[0] == "--yama") { if (a.Length > 4) Yama.Uygula(a[1], "Test", a.Length < 6, int.Parse(a[2]), int.Parse(a[3]), int.Parse(a[4])); else Yama.Uygula(a[1], "Test"); return 0; }
         if (a.Length > 1 && a[0] == "--geri") { Yama.GeriAl(a[1]); return 0; }
+        if (a.Length > 1 && a[0] == "--izle") { Donma.Izle(int.Parse(a[1])); Thread.Sleep(60000); return File.Exists(Donma.Dosya) ? 0 : 2; }
         if (a.Length > 1 && a[0] == "--dongu") return Dongu(int.Parse(a[1]));
         bool ilk;
-        bool guncellendi = a.Length > 0 && a[0] == "--guncellendi";
+        bool guncellendi = a.Length > 0 && a[0] == "--guncellendi";     // onceki kopya kapanana kadar bekle
         using (var kilit = new Mutex(false, "SWAT4Online_tek"))
         {
             try { ilk = kilit.WaitOne(guncellendi ? 10000 : 0); } catch (AbandonedMutexException) { ilk = true; }

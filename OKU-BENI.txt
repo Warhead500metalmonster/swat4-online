@@ -39,6 +39,9 @@ SORUN ÇIKARSA
   * Arkadaşının odası görünmüyorsa: ikiniz de Steam'de çevrimiçi (görünmez değil) olun.
   * Ekranda sorun varsa: "Çerçevesiz pencere" kutusunun işaretini kaldırıp tekrar dene.
   * Fare hızlı ya da yavaşsa: oyunda SETTINGS'ten hassasiyeti değiştir.
+  * Harita yüklenirken ekran 20-30 saniye donabilir: tıklama, bekle.
+  * Oyun tamamen donarsa: bir dakika bekle, sonra kapat. Program sebebini
+    %LOCALAPPDATA%\SWAT4Online\donma.dmp dosyasına kaydeder.
   * Oyun çöktüyse: oyunu kapat, programda ODADAN ÇIK'a bas, tekrar gir.
 
 MODU KALDIRMAK

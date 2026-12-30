@@ -61,4 +61,4 @@ Oynarken programı kapatma, bağlantı onun üstünden gider. Odadaki herkeste m
 - **Gizlilik.** Analiz, reklam ve takip yoktur.
   - **Steam** odaları ve oyun trafiğini taşır. Arkadaşların Steam adını ve odanı görür, Valve'ın gizlilik politikası geçerlidir. Steam ayarlarına göre bağlantı doğrudan kurulabilir, o zaman diğer oyuncuların bilgisayarları IP adresini görebilir.
   - **GitHub**'a her açılışta son sürüm sorulur. Her site gibi IP adresini görür.
-  - **Bilgisayarında** ayarlar ve değiştirilen dosyaların yedekleri `%LOCALAPPDATA%\SWAT4Online` ile oyunun klasöründe durur.
+  - **Bilgisayarında** ayarlar ve değiştirilen dosyaların yedekleri `%LOCALAPPDATA%\SWAT4Online` ile oyunun klasöründe durur. Oyun yarım dakika donarsa sebebi bulmak için aynı yere `donma.dmp` yazılır, hiçbir yere gönderilmez.
