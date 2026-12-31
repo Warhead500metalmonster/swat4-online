@@ -16,9 +16,10 @@ KURULUM (bir kere)
   Dili değiştirmek için pencerenin sağ üstündeki düğmeye bas.
 
 ODA KURACAK KİŞİ
-  1. ODA KUR'a bas. Oyun açılır.
-  2. Oyunda: HOST GAME > modu ve haritayı seç > START SERVER.
-     Hep beraber görev için modu CO-OP yap.
+  1. ODA KUR'a bas, haritayı seç, ODAYI AÇ'a bas.
+     Oyun doğrudan co-op lobisinde açılır.
+  2. Herkes girince START GAME'e bas.
+     (Diğer modlar: harita listesinin en altındaki satırı seç, sunucuyu oyunun içinden kur.)
   3. Alt+Tab ile programa dön, DAVET ET'e bas, arkadaşını seç, tekrar DAVET ET'e bas.
      (Davet şart değil, odan arkadaşlarının listesinde zaten görünür.)
 
@@ -39,7 +40,8 @@ DİKKAT
 SORUN ÇIKARSA
   * Güvenlik duvarı sorarsa: izin ver.
   * Arkadaşının odası görünmüyorsa: ikiniz de Steam'de çevrimiçi (görünmez değil) olun.
-  * Ekranda sorun varsa: AYARLAR'daki "Çerçevesiz pencere" kutusunun işaretini kaldırıp tekrar dene.
+  * Ekranda sorun varsa: AYARLAR'daki "Çerçevesiz pencere" ya da "Kenarları yumuşat" kutusunun
+    işaretini kaldırıp tekrar dene.
   * Fare hızlı ya da yavaşsa: oyunda SETTINGS'ten hassasiyeti değiştir.
   * Harita yüklenirken ekran 20-30 saniye donabilir: tıklama, bekle.
   * Oyun tamamen donarsa: bir dakika bekle, sonra kapat. Program sebebini

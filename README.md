@@ -28,9 +28,11 @@ The program is in **English and Turkish**. English is the default, and the butto
 
 | | |
 |---|---|
-| **Host** | Press **CREATE ROOM**. In the game choose **HOST GAME**, set **Game Type** to **CO-OP** and press **START SERVER**. |
+| **Host** | Press **CREATE ROOM**, pick a map and press **OPEN ROOM**. The game opens straight into the co-op lobby. When everyone is in, press **START GAME**. |
 | **Join** | Pick your friend's room from the list and press **JOIN**. The game opens and connects when the host is ready. |
 | **Alone** | Press **PLAY SOLO**. |
+
+For VIP Escort and the other modes, choose **Other modes** at the bottom of the map list and set up the server in the game.
 
 Always start the game from this program, and keep it open while you play: the connection goes through it. Everyone in the room needs the mod.
 
@@ -41,7 +43,9 @@ Always start the game from this program, and keep it open while you play: the co
 - **Widescreen done properly.** Your screen's resolution, with a wider field of view instead of a cropped picture. The usual `.ini` FOV setting does nothing in SWAT 4; this changes the value the game really uses.
 - **Readable text at 1440p and 4K.** Fonts are made larger with the game's own tools.
 - **Borderless window** that stays on the main monitor and doesn't minimize when you switch away. Can be turned off.
-- **Walk while leaning.** Holding Q or E no longer stops you.
+- **Smoother edges.** Jagged edges are softened (FXAA). Can be turned off.
+- **Walk and turn while leaning.** Holding Q or E no longer stops you, limits how far you can turn, or makes you too wide for a doorway.
+- **Crouch with Ctrl**, as in newer games. C still works, and Ctrl is left alone if you gave it another job.
 - **Players don't block each other.** Walls, suspects and civilians still do.
 - **Direct mouse input**, without the game's smoothing and slowing of small movements.
 - **Updates itself** from this page's releases when it starts, checked against a SHA-256 checksum, and never during a game.
@@ -68,7 +72,7 @@ sh src/derle-d3d9.sh     # d3d9.dll, the borderless bridge (from Git Bash)
 | `src/Guncelle.cs` | Updates |
 | `src/Pencere.cs`, `src/Tasarim.cs` | The window and its look |
 | `src/Dil.cs` | English and Turkish |
-| `src/d3d9.c` | Borderless window, frame limiter, leaning and player collision |
+| `src/d3d9.c`, `src/fxaa.hlsl` | Borderless window, edge smoothing, frame limiter, leaning and player collision |
 
 ---
 

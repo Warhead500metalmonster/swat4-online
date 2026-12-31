@@ -27,10 +27,10 @@ Program **Türkçe ve İngilizce**. İngilizce açılır, sağ üstteki **TÜRK�
 ## Oynamak
 
 **Oda kuran**
-1. **ODA KUR**'a bas, oyun açılır.
-2. Oyunda **HOST GAME**'e gir.
-3. **Game Type**'ı **CO-OP** yap.
-4. **START SERVER**'a bas.
+1. **ODA KUR**'a bas, haritayı seç, **ODAYI AÇ**'a bas. Oyun doğrudan co-op lobisinde açılır.
+2. Herkes girince **START GAME**'e bas.
+
+VIP ve diğer modlar için listenin en altındaki **Diğer modlar**'ı seç, sunucuyu oyunun içinden kur.
 
 **Katılan**
 1. Listeden arkadaşının odasını seç, **KATIL**'a bas.
@@ -45,7 +45,9 @@ Oyunu hep bu programdan aç. Oynarken programı kapatma, bağlantı onun üstün
 - **Gerçek geniş ekran.** Ekranının çözünürlüğü, kırpılmamış geniş görüş açısı.
 - **2K ve 4K'da okunan yazılar.**
 - **Çerçevesiz pencere.** Ana ekranda kalır, başka pencereye geçince küçülmez. Kapatılabilir.
-- **Eğilirken yürüme.** Q ya da E basılıyken durmazsın.
+- **Yumuşak kenarlar.** Tırtıklı kenarlar düzeltilir (FXAA). Kapatılabilir.
+- **Eğilirken yürüme ve dönme.** Q ya da E basılıyken durmazsın, istediğin kadar dönersin, kapıya takılmazsın.
+- **Ctrl ile çömelme.** C de çalışır. Ctrl'ye başka bir iş verdiysen dokunulmaz.
 - **Oyuncular birbirine takılmaz.** Duvarlar, şüpheliler ve siviller aynı.
 - **Doğrudan fare.** Oyunun küçük hareketleri yavaşlatması ve yumuşatması kapalı.
 - **Kendini günceller.** Açılışta bu sayfadaki sürümlere bakar, dosyayı SHA-256 ile doğrular, oyun sırasında karışmaz.

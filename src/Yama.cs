@@ -63,7 +63,7 @@ static class Yama
     // ---- Uygulama ----
     public static bool Kurulu(string oyun) { return Directory.Exists(Path.Combine(oyun, YedekAdi)); }
 
-    public static void Uygula(string oyun, string oyuncu, bool cercevesiz = true, int en = 0, int boy = 0, int hz = 0)
+    public static void Uygula(string oyun, string oyuncu, bool cercevesiz = true, int en = 0, int boy = 0, int hz = 0, bool yumusak = true, bool ctrl = true)
     {
         if (en == 0) Ekran(out en, out boy, out hz);
         // Oyun, katilanin dosyalarini sunucununkiyle karsilastirir: aci herkeste ayni olmali (16:9 = 1080p, 2K, 4K).
@@ -73,7 +73,7 @@ static class Yama
             if (!File.Exists(s.ExeYolu(oyun))) continue;
             string sys = s.Sys(oyun);
             foreach (var f in new[] { "Engine.u", "Packages.md5", "SwatEquipment.ini", "SwatGUIState.ini", "DefSwatGUIState.ini", "Default.ini", s.Ini,
-                                      "User.ini", "DefUser.ini", "GuiBase.ini", "SwatGui.ini", "d3d9.dll", "ddraw.dll", "tam-ekran.txt",
+                                      "User.ini", "DefUser.ini", "GuiBase.ini", "SwatGui.ini", "d3d9.dll", "ddraw.dll", "tam-ekran.txt", "fxaa-kapali.txt",
                                       "UCC.ini", "UCCUser.ini", "UCC.log" })
                 Yedekle(oyun, s, f);
 
@@ -102,7 +102,7 @@ static class Yama
             foreach (var f in new[] { "DefSwatGUIState.ini", "SwatGUIState.ini" })
                 IniDuzelt(Path.Combine(sys, f), t => Arayuz(t, en + "x" + boy, oyuncu));
             foreach (var f in new[] { "DefUser.ini", "User.ini" })
-                IniDuzelt(Path.Combine(sys, f), Fare);
+                IniDuzelt(Path.Combine(sys, f), t => Tuslar(Fare(Adlandir(t, oyuncu)), ctrl));
             // Bu dosya sunucuda denetlenir; icerik ekrana gore degil, herkeste ayni degisir.
             IniDuzelt(Path.Combine(sys, "GuiBase.ini"), t => t.Replace("=SwatFonts.pix1600x1200", "=" + YaziPaketi + ".pix1600x1200").Replace("=SwatFonts.pixbd1600x1200", "=" + YaziPaketi + ".pixbd1600x1200"));
 
@@ -113,11 +113,12 @@ static class Yama
             // Oynanis degisiklikleri herkeste ayni olmali: kopru hep kurulur, cercevesiz pencere ayrica kapanir.
             foreach (var k in new[] { "d3d9.dll", "ddraw.dll" })
                 if (!File.Exists(YedekYolu(oyun, s, k))) Yaz(Path.Combine(sys, k), Kaynak("d3d9.dll"));
-            string tam = Path.Combine(sys, "tam-ekran.txt");
-            if (cercevesiz) File.Delete(tam); else File.WriteAllText(tam, "");
+            Isaret(Path.Combine(sys, "tam-ekran.txt"), !cercevesiz); Isaret(Path.Combine(sys, "fxaa-kapali.txt"), !yumusak);
         }
         YaziYap(oyun, boy);
     }
+
+    public static void Isaret(string dosya, bool olsun) { if (olsun) File.WriteAllText(dosya, ""); else File.Delete(dosya); }
 
     public static byte[] Kaynak(string ad)
     {
@@ -159,6 +160,68 @@ static class Yama
     {
         if (t.Contains("[Engine.PlayerInput]")) return t;
         return t.TrimEnd('\r', '\n') + "\r\n\r\n[Engine.PlayerInput]\r\nMouseSmoothingMode=0\r\nMouseSmoothingStrength=0.0\r\nMouseAccelThreshold=0.0\r\nMouseSensitivity=3.0\r\n";
+    }
+
+    // Oyun acilirken adi buradan okur ve MPName'in ustune yazar.
+    static string Adlandir(string t, string oyuncu) { return string.IsNullOrEmpty(oyuncu) ? t : Regex.Replace(t, @"(?m)^Name=Player(?=\r?$)", "Name=" + oyuncu); }
+
+    // Ctrl ile comelme. Yalnizca oyunun kendi atamasina dokunur: Ctrl'e baska tus atanmissa oldugu gibi kalir.
+    // Ek pakette Ctrl "Zulu" emrini bekletiyor; bos ise K'ye tasinir. (C ile comelme de durur.)
+    static string Tuslar(string t, bool ctrl)
+    {
+        const string zulu = "HoldCommandForZulu";
+        if (ctrl)
+        {
+            if (Regex.IsMatch(t, @"(?m)^Ctrl=" + zulu + @"\s*$")) t = Regex.Replace(t, @"(?m)^K=(?=\r?$)", "K=" + zulu);
+            return Regex.Replace(t, @"(?m)^Ctrl=(?:" + zulu + @")?(?=\r?$)", "Ctrl=Duck");
+        }
+        if (!Regex.IsMatch(t, @"(?m)^Ctrl=Duck\s*$")) return t;
+        bool vardi = Regex.IsMatch(t, @"(?m)^K=" + zulu + @"\s*$");
+        t = Regex.Replace(t, @"(?m)^K=" + zulu + @"(?=\r?$)", "K=");
+        return Regex.Replace(t, @"(?m)^Ctrl=Duck(?=\r?$)", "Ctrl=" + (vardi ? zulu : ""));
+    }
+
+    // ---- Oda haritasi ----
+    // Dosya adi (SP-Tenement) ve oyundaki adi. Ek paketin kendi haritalari "-EXP-" ile basliyor.
+    public static List<KeyValuePair<string, string>> Haritalar(string oyun)
+    {
+        var l = new List<KeyValuePair<string, string>>();
+        foreach (var k in new[] { "Content", "ContentExpansion" })
+        {
+            string klasor = Path.Combine(oyun, k, "Maps"); if (!Directory.Exists(klasor)) continue;
+            foreach (var f in Directory.GetFiles(klasor, "SP-*.s4m"))
+            {
+                string h = Path.GetFileNameWithoutExtension(f), ad = h.Substring(3), bilgi = Path.Combine(Surum.Ek.Sys(oyun), h + ".int");
+                if (h == "SP-Training" || l.Exists(x => x.Key == h)) continue;
+                if (File.Exists(bilgi))
+                {
+                    var m = Regex.Match(Tekbayt.GetString(File.ReadAllBytes(bilgi)).Replace("\0", ""), @"(?m)^Title=(?:-EXP-)?\s*([^\r\n]+)");
+                    if (m.Success) ad = m.Groups[1].Value.Trim().Trim('"');
+                }
+                l.Add(new KeyValuePair<string, string>(h, ad));
+            }
+        }
+        l.Sort((a, b) => string.Compare(a.Value, b.Value, StringComparison.OrdinalIgnoreCase));
+        return l;
+    }
+
+    // Oyun "-listen" ile acilinca oda ayarlarini buradan okur. Secilen harita basta, digerleri pesinden sirada.
+    public static void OdaHaritasi(string oyun, string harita)
+    {
+        const string b = "SwatGame.ServerSettings";
+        var sira = Haritalar(oyun).ConvertAll(x => x.Key); sira.Remove(harita); sira.Insert(0, harita);
+        IniDuzelt(Path.Combine(Surum.Ek.Sys(oyun), "SwatGUIState.ini"), t =>
+        {
+            // Baska moddan geliniyorsa sureler co-op'a gore: herkes baglanana kadar beklensin.
+            if (!Regex.IsMatch(t, @"(?m)^GameType=MPM_COOP\s*$")) { t = Degis(t, b, "MPMissionReadyTime", "480"); t = Degis(t, b, "PostGameTimeLimit", "120"); t = Degis(t, b, "bQuickRoundReset", "False"); }
+            t = Degis(t, b, "NumRounds", "1"); t = Degis(t, b, "GameType", "MPM_COOP"); t = Degis(t, b, "MaxPlayers", "10"); t = Degis(t, b, "MapIndex", "0");
+            t = Degis(t, b, "bPassworded", "False");
+            // Hic acilmamis oyunda yalnizca ilk 7 harita satiri var: hepsi silinip bastan yazilir.
+            t = Regex.Replace(t, @"(?ms)^\[" + Regex.Escape(b) + @"\][^\n]*\n.*?(?=^\[|\z)", m => Regex.Replace(m.Value, @"(?m)^Maps\[\d+\]=[^\n]*\n?", ""));
+            var satir = new StringBuilder(sira.Count.ToString());
+            for (int i = 0; i < sira.Count; i++) satir.Append("\r\nMaps[" + i + "]=" + sira[i]);
+            return Degis(t, b, "NumMaps", satir.ToString());
+        });
     }
 
     public static void GeriAl(string oyun)

@@ -16,9 +16,10 @@ INSTALL (once)
   To change the language, use the button at the top right of the window.
 
 HOST
-  1. Press CREATE ROOM. The game opens.
-  2. In the game: HOST GAME > choose the mode and map > START SERVER.
-     To play missions together, set Game Type to CO-OP.
+  1. Press CREATE ROOM, pick a map and press OPEN ROOM.
+     The game opens straight into the co-op lobby.
+  2. When everyone is in, press START GAME.
+     (Other modes: choose the last line of the map list and set up the server in the game.)
   3. Alt+Tab back to the program, press INVITE FRIENDS, select a friend and press INVITE.
      (Optional: your room is already visible in your friends' lists.)
 
@@ -39,7 +40,7 @@ IMPORTANT
 PROBLEMS
   * If the firewall asks: allow it.
   * If you can't see your friend's room: both of you must be online on Steam (not invisible).
-  * If there is a display problem: untick "Borderless window" under SETTINGS and try again.
+  * If there is a display problem: untick "Borderless window" or "Smooth jagged edges" under SETTINGS and try again.
   * If the mouse is too fast or slow: change the sensitivity in the game's SETTINGS.
   * The screen can freeze for 20-30 seconds while a map loads: don't click, wait.
   * If the game freezes completely: wait a minute, then close it. The program saves the cause
