@@ -85,7 +85,7 @@ static class Yama
             // Oyunun kimlik listesindeki Engine.u ozeti de yenilenmezse sunucu "invalid content" diye reddeder.
             string liste = Tekbayt.GetString(File.ReadAllBytes(YedekYolu(oyun, s, "Packages.md5")));
             string eski = Ozet(File.ReadAllBytes(motorYedek));
-            if (!liste.Contains(eski)) throw new InvalidDataException("Bu SWAT 4 surumu taninmadi (Packages.md5).");
+            if (!liste.Contains(eski)) throw new InvalidDataException(Dil.Y("Bu SWAT 4 sürümü tanınmadı (Packages.md5).", "This SWAT 4 version was not recognized (Packages.md5)."));
             Yaz(Path.Combine(sys, "Packages.md5"), Tekbayt.GetBytes(liste.Replace(eski, Ozet(motor))));
 
             // Nisan alma acilari her seferinde ozgun dosyadan hesaplanir, ust uste binmez.
@@ -216,10 +216,10 @@ static class Yama
         int ilk = -1, adet = 0;
         for (int i = 0; i + 12 <= b.Length; i++)
             if (Seksenbes(b, i) && Seksenbes(b, i + 7)) { ilk = i; adet++; }
-        if (adet != 1) throw new InvalidDataException("Bu SWAT 4 surumu taninmadi (Engine.u). Oyunun degistirilmemis hali gerekiyor.");
+        if (adet != 1) throw new InvalidDataException(Dil.Y("Bu SWAT 4 sürümü tanınmadı (Engine.u). Oyunun değiştirilmemiş hali gerekiyor.", "This SWAT 4 version was not recognized (Engine.u). An unmodified copy of the game is needed."));
         int ucuncu = -1;
         for (int i = ilk + 12; i < ilk + 400 && i + 5 <= b.Length; i++) if (Seksenbes(b, i)) { ucuncu = i; break; }
-        if (ucuncu < 0) throw new InvalidDataException("Bu SWAT 4 surumu taninmadi (FovAngle).");
+        if (ucuncu < 0) throw new InvalidDataException(Dil.Y("Bu SWAT 4 sürümü tanınmadı (FovAngle).", "This SWAT 4 version was not recognized (FovAngle)."));
         byte[] yeni = BitConverter.GetBytes((float)Genislet(85, oran));
         foreach (int i in new[] { ilk, ilk + 7, ucuncu }) Buffer.BlockCopy(yeni, 0, b, i + 1, 4);
     }
@@ -313,7 +313,7 @@ static class Yama
         var sb = new StringBuilder();
         foreach (char c in (ad ?? "").Replace('ı', 'i').Normalize(NormalizationForm.FormD))
             if (c < 128 && (char.IsLetterOrDigit(c) || c == '_' || c == '-')) sb.Append(c);
-        if (sb.Length == 0) return "Memur" + new Random().Next(100, 999);
+        if (sb.Length == 0) return Dil.Y("Memur", "Officer") + new Random().Next(100, 999);
         return sb.ToString(0, Math.Min(16, sb.Length));
     }
 

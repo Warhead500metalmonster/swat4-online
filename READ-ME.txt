@@ -1,0 +1,51 @@
+﻿================================
+  SWAT 4 ONLINE - HOW TO INSTALL
+================================
+
+YOU NEED
+  * SWAT 4 Gold Edition (from GOG). The GAME IS NOT INCLUDED, everyone installs their own copy.
+  * Steam, running and signed in. Everyone who plays together must be Steam friends.
+
+INSTALL (once)
+  1. Right-click the zip > "Extract All".
+  2. Double-click SWAT4-Online.exe.
+     If the blue "Windows protected your PC" screen appears:
+     "More info" > "Run anyway". (It appears because the program is not signed.)
+  That's all. It finds the game and sets everything up by itself.
+  If it can't find the game, it asks for the folder.
+  To change the language, use the button at the bottom right of the window.
+
+HOST
+  1. Press CREATE ROOM. The game opens.
+  2. In the game: HOST GAME > choose the mode and map > START SERVER.
+     To play missions together, set Game Type to CO-OP.
+  3. Alt+Tab back to the program, select a friend and press INVITE.
+     (Optional: your room is already visible in your friends' lists.)
+
+JOIN
+  1. Open SWAT4-Online.exe.
+  2. Select your friend's room in the list and press JOIN.
+  3. Wait. When the room is ready the game opens and connects by itself.
+
+IMPORTANT
+  * DON'T CLOSE the SWAT4-Online window while playing. The connection goes through it.
+  * Always start the game from this program, not from the GOG shortcut.
+  * Everyone needs this mod. Without it you get an "invalid content" error.
+  * Steam showing "Playing Spacewar" is normal.
+  * The program updates itself when it starts, you don't need to download it again.
+  * Everyone in the room needs the same version. If not, close and reopen the program.
+  * Up to 10 players in co-op, 16 in the other modes.
+
+PROBLEMS
+  * If the firewall asks: allow it.
+  * If you can't see your friend's room: both of you must be online on Steam (not invisible).
+  * If there is a display problem: untick "Borderless window" and try again.
+  * If the mouse is too fast or slow: change the sensitivity in the game's SETTINGS.
+  * The screen can freeze for 20-30 seconds while a map loads: don't click, wait.
+  * If the game freezes completely: wait a minute, then close it. The program saves the cause
+    to %LOCALAPPDATA%\SWAT4Online\donma.dmp.
+  * If the game crashed: close it, press LEAVE ROOM in the program and join again.
+
+REMOVE THE MOD
+  Press "Remove the mod" at the bottom of the program. The game goes back to its original state.
+  Also remove the mod before joining public servers without it.

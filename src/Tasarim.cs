@@ -69,7 +69,7 @@ static class Tema
             using (var f = new SolidBrush(Panel)) g.FillRectangle(f, px, 0, w - px, h);
             Karart(g, new Rectangle(0, h - P(210), px, P(210)), 90f, 0, 235);
             using (var f = Baslik(62)) Genis(g, "SWAT 4", f, Beyaz, new RectangleF(P(19), h - P(112), P(330), P(70)), StringAlignment.Near, 1.24f);
-            using (var f = Baslik(20)) Genis(g, "STEAM ARKADAŞLARINLA ONLINE", f, Sari, new RectangleF(P(30), h - P(48), P(520), P(28)), StringAlignment.Near, 1.2f);
+            using (var f = Baslik(20)) Genis(g, Dil.Y("STEAM ARKADAŞLARINLA ONLINE", "ONLINE WITH YOUR STEAM FRIENDS"), f, Sari, new RectangleF(P(30), h - P(48), P(520), P(28)), StringAlignment.Near, 1.2f);
         }
         return b;
     }
@@ -85,9 +85,9 @@ enum Tur { Ana, Ikinci, Tehlike, Yazi }
 class Dugme : Button
 {
     readonly Tur tur; bool ustunde, basili;
-    public Dugme(string yazi, Tur t, Action a)
+    public Dugme(Tur t, Action a)
     {
-        tur = t; Text = yazi; UseMnemonic = false; Cursor = Cursors.Hand; BackColor = Tema.Panel;
+        tur = t; UseMnemonic = false; Cursor = Cursors.Hand; BackColor = Tema.Panel;
         Font = t == Tur.Yazi ? Tema.Metin(12.5) : Tema.Baslik(t == Tur.Ikinci ? 17 : 20);
         SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
         Click += (s, e) => a();
@@ -109,7 +109,7 @@ class Dugme : Button
         using (var f = new SolidBrush(zemin)) g.FillRectangle(f, ClientRectangle);
         int k = Tema.P(2);
         if (cerceve != Color.Empty) using (var p = new Pen(cerceve, k) { Alignment = PenAlignment.Inset }) g.DrawRectangle(p, 0, 0, Width - (k == 1 ? 1 : 0), Height - (k == 1 ? 1 : 0));
-        if (tur == Tur.Yazi) TextRenderer.DrawText(g, Text, Font, ClientRectangle, yazi, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+        if (tur == Tur.Yazi) TextRenderer.DrawText(g, Text, Font, ClientRectangle, yazi, (TextAlign == ContentAlignment.MiddleRight ? TextFormatFlags.Right : TextFormatFlags.Left) | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
         else Tema.Genis(g, Text, Font, yazi, new RectangleF(Tema.P(8), Tema.P(2), Width - Tema.P(16), Height), StringAlignment.Center);
         if (Focused && ShowFocusCues) { var r = ClientRectangle; r.Inflate(-Tema.P(4), -Tema.P(4)); using (var p = new Pen(yazi) { DashStyle = DashStyle.Dot }) g.DrawRectangle(p, r.X, r.Y, r.Width - 1, r.Height - 1); }
     }
@@ -118,9 +118,9 @@ class Dugme : Button
 class Kutucuk : CheckBox
 {
     bool ustunde;
-    public Kutucuk(string yazi)
+    public Kutucuk()
     {
-        Text = yazi; Font = Tema.Metin(13); BackColor = Tema.Panel; Cursor = Cursors.Hand;
+        Font = Tema.Metin(13); BackColor = Tema.Panel; Cursor = Cursors.Hand;
         SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
     }
     protected override void OnMouseEnter(EventArgs e) { ustunde = true; base.OnMouseEnter(e); Invalidate(); }

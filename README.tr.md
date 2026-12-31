@@ -11,7 +11,7 @@
 > [!IMPORTANT]
 > **Oyun içinde değil.** Herkesin kendi SWAT 4 Gold Edition'ı olmalı. GOG sürümü için yapıldı ve onunla denendi.
 
-<p align="center"><img src="docs/program.png" width="420" alt="SWAT 4 Online penceresi"></p>
+<p align="center"><img src="docs/program.tr.png" width="760" alt="SWAT 4 Online penceresi"></p>
 
 ## Kurulum
 
@@ -20,6 +20,8 @@
 3. **SWAT4-Online.exe**'ye çift tıkla. Mavi uyarı çıkarsa **Ek bilgi → Yine de çalıştır**. Program ücretli sertifikayla imzalı olmadığı için çıkıyor.
 
 Oyunu kendisi bulur, bulamazsa klasörünü sorar.
+
+Program **Türkçe ve İngilizce**. Windows'unun diline uyar, sağ alttaki düğmeyle değişir.
 
 ## Oynamak
 
@@ -33,7 +35,7 @@ Oyunu kendisi bulur, bulamazsa klasörünü sorar.
 1. Listeden arkadaşının odasını seç, **KATIL**'a bas.
 2. Bekle. Oda hazır olunca oyun kendisi açılıp bağlanır.
 
-Oynarken programı kapatma, bağlantı onun üstünden gider. Odadaki herkeste mod olmalı.
+Oyunu hep bu programdan aç. Oynarken programı kapatma, bağlantı onun üstünden gider. Odadaki herkeste mod olmalı.
 
 ## Neler yapıyor
 

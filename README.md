@@ -11,7 +11,7 @@
 > [!IMPORTANT]
 > **The game is not included.** Everyone needs their own copy of SWAT 4 Gold Edition. It is made for and tested with the GOG version.
 
-<p align="center"><img src="docs/program.png" width="420" alt="The SWAT 4 Online window"></p>
+<p align="center"><img src="docs/program.en.png" width="760" alt="The SWAT 4 Online window"></p>
 
 ## Install
 
@@ -19,17 +19,19 @@
 2. Download **SWAT4-Online.zip** from the [latest release](../../releases/latest) and extract it.
 3. Run **SWAT4-Online.exe**. If Windows says it "protected your PC", choose **More info → Run anyway**: the program isn't signed with a paid certificate.
 
-It finds the game by itself, and asks for the folder if it can't. The program's own interface is in Turkish; the buttons you need are below.
+It finds the game by itself, and asks for the folder if it can't.
+
+The program is in **English and Turkish**. It follows your Windows language, and the button at the bottom right switches it.
 
 ## Play
 
 | | |
 |---|---|
-| **Host** | Press **ODA KUR**. In the game choose **HOST GAME**, set **Game Type** to **CO-OP** and press **START SERVER**. |
-| **Join** | Pick your friend's room from the list and press **KATIL**. The game opens and connects when the host is ready. |
-| **Alone** | Press **TEK BAŞIMA OYNA**. |
+| **Host** | Press **CREATE ROOM**. In the game choose **HOST GAME**, set **Game Type** to **CO-OP** and press **START SERVER**. |
+| **Join** | Pick your friend's room from the list and press **JOIN**. The game opens and connects when the host is ready. |
+| **Alone** | Press **PLAY SOLO**. |
 
-Keep the program open while you play: the connection goes through it. Everyone in the room needs the mod.
+Always start the game from this program, and keep it open while you play: the connection goes through it. Everyone in the room needs the mod.
 
 ## What it does
 
@@ -42,7 +44,7 @@ Keep the program open while you play: the connection goes through it. Everyone i
 - **Players don't block each other.** Walls, suspects and civilians still do.
 - **Direct mouse input**, without the game's smoothing and slowing of small movements.
 - **Updates itself** from this page's releases when it starts, checked against a SHA-256 checksum, and never during a game.
-- **Removes cleanly.** Originals are backed up first, and **Modu kaldır** puts them back.
+- **Removes cleanly.** Originals are backed up first, and **Remove the mod** puts them back.
 
 ## Good to know
 
@@ -64,6 +66,7 @@ sh src/derle-d3d9.sh     # d3d9.dll, the borderless bridge (from Git Bash)
 | `src/Yama.cs` | Finds, backs up, patches and restores the game |
 | `src/Guncelle.cs` | Updates |
 | `src/Pencere.cs`, `src/Tasarim.cs` | The window and its look |
+| `src/Dil.cs` | English and Turkish |
 | `src/d3d9.c` | Borderless window, frame limiter, leaning and player collision |
 
 ---

@@ -13,6 +13,7 @@ KURULUM (bir kere)
      "Ek bilgi" > "Yine de çalıştır". (Program imzasız olduğu için çıkıyor.)
   Bu kadar. Oyunu kendisi bulur, ayarları kendisi yapar.
   Bulamazsa oyunun klasörünü sorar.
+  Dili değiştirmek için pencerenin sağ altındaki düğmeye bas.
 
 ODA KURACAK KİŞİ
   1. ODA KUR'a bas. Oyun açılır.

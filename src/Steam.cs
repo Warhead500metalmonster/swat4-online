@@ -81,7 +81,7 @@ class Kisi { public ulong Id; public string Ad; }
 class Durum
 {
     public bool Bagli, OdaSahibi, OdaVar, SunucuHazir;
-    public string Ad = "", Yazi = "Steam'e bağlanılıyor...", Sahip = "";
+    public string Ad = "", Yazi = Dil.Iki("Steam'e bağlanılıyor...", "Connecting to Steam..."), Sahip = "";
     public bool Ek = true;
     public List<Oda> Odalar = new List<Oda>();
     public List<Kisi> Cevrimici = new List<Kisi>();
@@ -115,8 +115,8 @@ class Baglanti
 
     public void Basla() { is_ = new Thread(Dongu) { IsBackground = true }; is_.Start(); }
     public void Bitir() { dur = true; if (is_ != null) is_.Join(2000); }
-    public void OdaKur(bool ekPaket) { isler.Enqueue(() => { Ayril_(); ek = ekPaket; yazi = "Oda açılıyor..."; Api.SteamAPI_ISteamMatchmaking_CreateLobby(lobiler, 1, 16); }); }
-    public void Katil(ulong l) { isler.Enqueue(() => { Ayril_(); yazi = "Odaya giriliyor..."; Api.SteamAPI_ISteamMatchmaking_JoinLobby(lobiler, l); }); }
+    public void OdaKur(bool ekPaket) { isler.Enqueue(() => { Ayril_(); ek = ekPaket; yazi = Dil.Iki("Oda açılıyor...", "Creating the room..."); Api.SteamAPI_ISteamMatchmaking_CreateLobby(lobiler, 1, 16); }); }
+    public void Katil(ulong l) { isler.Enqueue(() => { Ayril_(); yazi = Dil.Iki("Odaya giriliyor...", "Joining the room..."); Api.SteamAPI_ISteamMatchmaking_JoinLobby(lobiler, l); }); }
     public void Ayril() { isler.Enqueue(() => { Ayril_(); yazi = ""; }); }
     public void Davet(ulong u) { isler.Enqueue(() => { if (lobi != 0) Api.SteamAPI_ISteamMatchmaking_InviteUserToLobby(lobiler, lobi, u); }); }
     // Tek bilgisayarda deneme: hem sunucu hem oyuncu bu islem, trafik Steam uzerinden kendine doner.
@@ -139,7 +139,7 @@ class Baglanti
             Ayril_();
             Api.SteamAPI_Shutdown();
         }
-        catch (Exception e) { durum = new Durum { Yazi = "Beklenmedik hata: " + e.Message + "\nProgramı kapatıp aç." }; }
+        catch (Exception e) { durum = new Durum { Yazi = Dil.Iki("Beklenmedik hata: " + e.Message + "\nProgramı kapatıp aç.", "Unexpected error: " + e.Message + "\nClose and reopen the program.") }; }
     }
 
     bool Baslat()
@@ -150,15 +150,15 @@ class Baglanti
         Directory.CreateDirectory(Yama.Veri);
         byte[] b = Yama.Kaynak("steam_api64.dll");
         if (!File.Exists(yol) || !File.ReadAllBytes(yol).SequenceEqual(b)) File.WriteAllBytes(yol, b);
-        if (Api.LoadLibraryW(yol) == IntPtr.Zero) { durum = new Durum { Yazi = "Steam bileşeni yüklenemedi." }; return false; }
+        if (Api.LoadLibraryW(yol) == IntPtr.Zero) { durum = new Durum { Yazi = Dil.Iki("Steam bileşeni yüklenemedi.", "The Steam component could not be loaded.") }; return false; }
         bool acildi = false;
         while (!dur)
         {
             var hata = new byte[1024];
             int r = Api.SteamAPI_InitFlat(hata);
             if (r == 0) break;
-            durum = new Durum { Yazi = "Steam açılıyor... Giriş yapman gerekiyorsa yap." };
-            if (!acildi) { acildi = true; try { System.Diagnostics.Process.Start("steam://open/main"); } catch (Exception) { durum = new Durum { Yazi = "Steam kurulu değil. Önce Steam'i kur." }; return false; } }
+            durum = new Durum { Yazi = Dil.Iki("Steam açılıyor... Giriş yapman gerekiyorsa yap.", "Starting Steam... Sign in if it asks you to.") };
+            if (!acildi) { acildi = true; try { System.Diagnostics.Process.Start("steam://open/main"); } catch (Exception) { durum = new Durum { Yazi = Dil.Iki("Steam kurulu değil. Önce Steam'i kur.", "Steam is not installed. Install Steam first.") }; return false; } }
             Thread.Sleep(2000);
         }
         if (dur) return false;
@@ -224,7 +224,7 @@ class Baglanti
 
     void Kuruldu(bool ok, ulong l)
     {
-        if (!ok) { yazi = "Oda açılamadı. Steam çevrimdışı olabilir."; return; }
+        if (!ok) { yazi = Dil.Iki("Oda açılamadı. Steam çevrimdışı olabilir.", "Could not create the room. Steam may be offline."); return; }
         lobi = l; sahip = true; sahipId = ben; Dinle();
         Yaz("s4o", "1"); Yaz("surum", Uyum); Yaz("ek", ek ? "1" : "0"); Yaz("hazir", "0");
         yazi = ""; UyeleriOku(); Yenile();
@@ -233,15 +233,15 @@ class Baglanti
     void Girildi(bool ok, ulong l)
     {
         if (sahip && l == lobi) return;     // kendi odamiz
-        if (!ok) { yazi = "Odaya girilemedi (kapanmış ya da dolu olabilir)."; return; }
+        if (!ok) { yazi = Dil.Iki("Odaya girilemedi (kapanmış ya da dolu olabilir).", "Could not join the room (it may be closed or full)."); return; }
         lobi = l; sahip = false;
         sahipId = Api.SteamAPI_ISteamMatchmaking_GetLobbyOwner(lobiler, l);
-        if (Oku(l, "s4o") != "1") { Ayril_(); yazi = "Bu bir SWAT 4 odası değil."; return; }
-        if (Oku(l, "surum") != Uyum) { Ayril_(); yazi = "Oda sahibiyle sürümünüz farklı. İkiniz de programı kapatıp açın, kendini günceller."; return; }
+        if (Oku(l, "s4o") != "1") { Ayril_(); yazi = Dil.Iki("Bu bir SWAT 4 odası değil.", "This is not a SWAT 4 room."); return; }
+        if (Oku(l, "surum") != Uyum) { Ayril_(); yazi = Dil.Iki("Oda sahibiyle sürümünüz farklı. İkiniz de programı kapatıp açın, kendini günceller.", "You and the host have different versions. Both of you: close and reopen this program, it updates itself."); return; }
         ek = Oku(l, "ek") == "1";
         yerelPort = Port;
         try { SoketAc(); }
-        catch (SocketException) { Ayril_(); yazi = "Bilgisayarında açık kalmış bir SWAT 4 var. Kapatıp tekrar dene."; return; }
+        catch (SocketException) { Ayril_(); yazi = Dil.Iki("Bilgisayarında açık kalmış bir SWAT 4 var. Kapatıp tekrar dene.", "SWAT 4 is still running on this PC. Close it and try again."); return; }
         yazi = ""; UyeleriOku(); Yenile();
     }
 
@@ -268,7 +268,7 @@ class Baglanti
         int n = Api.SteamAPI_ISteamMatchmaking_GetNumLobbyMembers(lobiler, lobi);
         for (int i = 0; i < n; i++) uyeler.Add(Api.SteamAPI_ISteamMatchmaking_GetLobbyMemberByIndex(lobiler, lobi, i));
         foreach (var k in konuklar.Where(x => !uyeler.Contains(x.Kim)).ToList()) KonukSil(k);
-        if (!sahip && !uyeler.Contains(sahipId)) { Ayril_(); yazi = "Oda sahibi odayı kapattı."; }
+        if (!sahip && !uyeler.Contains(sahipId)) { Ayril_(); yazi = Dil.Iki("Oda sahibi odayı kapattı.", "The host closed the room."); }
     }
 
     void KonukSil(Konuk k) { k.Soket.Close(); Kapat(k.Bag); konuklar.Remove(k); }

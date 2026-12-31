@@ -70,7 +70,7 @@ static class Guncelle
     static Form Bekle(Version v)
     {
         var f = new Form { FormBorderStyle = FormBorderStyle.None, StartPosition = FormStartPosition.CenterScreen, ClientSize = new Size(380, 90), BackColor = Color.FromArgb(24, 27, 32), ShowInTaskbar = false };
-        f.Controls.Add(new Label { Text = "SWAT 4 Online güncelleniyor (" + v.ToString(3) + ")...", ForeColor = Color.White, Font = new Font("Segoe UI", 12), Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter });
+        f.Controls.Add(new Label { Text = Dil.Y("SWAT 4 Online güncelleniyor (", "Updating SWAT 4 Online (") + v.ToString(3) + ")...", ForeColor = Color.White, Font = new Font("Segoe UI", 12), Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter });
         f.Show(); f.Refresh();
         return f;
     }
