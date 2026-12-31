@@ -278,6 +278,8 @@ static class Yama
         t = Degis(t, "Engine.Player", "ConfiguredInternetSpeed", "30000");
         t = Degis(t, "Engine.Player", "ConfiguredLanSpeed", "30000");
         t = Degis(t, "IpDrv.TcpNetDriver", "MaxClientRate", "30000");
+        // Ayni oyuncu dakikada 5 kez denerse sunucu onu sessizce yok sayiyordu.
+        t = Degis(t, "IpDrv.TcpNetDriver", "MaxConnPerIPPerMinute", "1000");
         // Dosyada satiri yok; yazilmazsa oda sahibi her oyuncuyu 7000 bayt/sn'ye indiriyor.
         t = Ekle(t, "IpDrv.TcpNetDriver", "MaxInternetClientRate", "30000");
         t = Degis(t, d, "DesiredRefreshRate", hz.ToString());

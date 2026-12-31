@@ -13,13 +13,13 @@ KURULUM (bir kere)
      "Ek bilgi" > "Yine de çalıştır". (Program imzasız olduğu için çıkıyor.)
   Bu kadar. Oyunu kendisi bulur, ayarları kendisi yapar.
   Bulamazsa oyunun klasörünü sorar.
-  Dili değiştirmek için pencerenin sağ altındaki düğmeye bas.
+  Dili değiştirmek için pencerenin sağ üstündeki düğmeye bas.
 
 ODA KURACAK KİŞİ
   1. ODA KUR'a bas. Oyun açılır.
   2. Oyunda: HOST GAME > modu ve haritayı seç > START SERVER.
      Hep beraber görev için modu CO-OP yap.
-  3. Alt+Tab ile programa dön, arkadaşını seç, DAVET ET'e bas.
+  3. Alt+Tab ile programa dön, DAVET ET'e bas, arkadaşını seç, tekrar DAVET ET'e bas.
      (Davet şart değil, odan arkadaşlarının listesinde zaten görünür.)
 
 KATILACAK KİŞİ
@@ -39,13 +39,13 @@ DİKKAT
 SORUN ÇIKARSA
   * Güvenlik duvarı sorarsa: izin ver.
   * Arkadaşının odası görünmüyorsa: ikiniz de Steam'de çevrimiçi (görünmez değil) olun.
-  * Ekranda sorun varsa: "Çerçevesiz pencere" kutusunun işaretini kaldırıp tekrar dene.
+  * Ekranda sorun varsa: AYARLAR'daki "Çerçevesiz pencere" kutusunun işaretini kaldırıp tekrar dene.
   * Fare hızlı ya da yavaşsa: oyunda SETTINGS'ten hassasiyeti değiştir.
   * Harita yüklenirken ekran 20-30 saniye donabilir: tıklama, bekle.
   * Oyun tamamen donarsa: bir dakika bekle, sonra kapat. Program sebebini
     %LOCALAPPDATA%\SWAT4Online\donma.dmp dosyasına kaydeder.
-  * Oyun çöktüyse: oyunu kapat, programda ODADAN ÇIK'a bas, tekrar gir.
+  * Oyun çöktüyse: oyunu kapat, programda OYUNA GİR'e bas.
 
 MODU KALDIRMAK
-  Programın en altındaki "Modu kaldır" yazısına bas. Oyun ilk haline döner.
+  Programda AYARLAR'a gir, MODU KALDIR'a bas. Oyun ilk haline döner.
   Modsuz, herkese açık sunuculara gireceksen de önce modu kaldır.

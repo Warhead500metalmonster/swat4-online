@@ -12,6 +12,7 @@
 > **The game is not included.** Everyone needs their own copy of SWAT 4 Gold Edition. It is made for and tested with the GOG version.
 
 <p align="center"><img src="docs/program.en.png" width="760" alt="The SWAT 4 Online window"></p>
+<p align="center"><img src="docs/room.en.png" width="760" alt="A room with ten players and their connection"></p>
 
 ## Install
 
@@ -21,7 +22,7 @@
 
 It finds the game by itself, and asks for the folder if it can't.
 
-The program is in **English and Turkish**. It follows your Windows language, and the button at the bottom right switches it.
+The program is in **English and Turkish**. English is the default, and the button at the top right switches it.
 
 ## Play
 
@@ -35,7 +36,7 @@ Always start the game from this program, and keep it open while you play: the co
 
 ## What it does
 
-- **Steam rooms.** Game traffic travels over Steam's peer-to-peer network. Only people in your room can connect. Steam shows "Spacewar" while you play, because the program uses Valve's test app ID.
+- **Steam rooms.** Game traffic travels over Steam's peer-to-peer network. Only people in your room can connect. The list shows who is connected and their ping, and a short internet drop doesn't throw anyone out of the game. Steam shows "Spacewar" while you play, because the program uses Valve's test app ID.
 - **Up to 10 players in co-op**, 16 in the other modes. The Stetchkov Syndicate expansion supports this by itself, so rooms use it by default.
 - **Widescreen done properly.** Your screen's resolution, with a wider field of view instead of a cropped picture. The usual `.ini` FOV setting does nothing in SWAT 4; this changes the value the game really uses.
 - **Readable text at 1440p and 4K.** Fonts are made larger with the game's own tools.
@@ -44,7 +45,7 @@ Always start the game from this program, and keep it open while you play: the co
 - **Players don't block each other.** Walls, suspects and civilians still do.
 - **Direct mouse input**, without the game's smoothing and slowing of small movements.
 - **Updates itself** from this page's releases when it starts, checked against a SHA-256 checksum, and never during a game.
-- **Removes cleanly.** Originals are backed up first, and **Remove the mod** puts them back.
+- **Removes cleanly.** Originals are backed up first, and **REMOVE MOD** under Settings puts them back.
 
 ## Good to know
 
@@ -62,7 +63,7 @@ sh src/derle-d3d9.sh     # d3d9.dll, the borderless bridge (from Git Bash)
 
 | File | |
 |---|---|
-| `src/Steam.cs` | Steam lobby and the UDP tunnel |
+| `src/Api.cs`, `src/Steam.cs` | Steam lobby and the UDP tunnel |
 | `src/Yama.cs` | Finds, backs up, patches and restores the game |
 | `src/Guncelle.cs` | Updates |
 | `src/Pencere.cs`, `src/Tasarim.cs` | The window and its look |
@@ -79,4 +80,4 @@ sh src/derle-d3d9.sh     # d3d9.dll, the borderless bridge (from Git Bash)
 - **Privacy.** No analytics, ads or tracking.
   - **Steam** carries the rooms and the game traffic. Friends see your Steam name and room, and Valve's own privacy policy applies. Depending on your Steam settings the connection can be direct, and then the other players' computers can see your IP address.
   - **GitHub** is asked for the latest version at every start, and sees your IP address like any website.
-  - **On your PC**, settings and backups of the changed files stay in `%LOCALAPPDATA%\SWAT4Online` and the game's folder. If the game freezes for half a minute, `donma.dmp` is written to `%LOCALAPPDATA%\SWAT4Online` to help find the cause. It is never sent anywhere.
+  - **On your PC**, settings and backups of the changed files stay in `%LOCALAPPDATA%\SWAT4Online` and the game's folder. If the game freezes for half a minute, `donma.dmp` is written to `%LOCALAPPDATA%\SWAT4Online` to help find the cause. `baglanti.log`, in the same folder, keeps a short connection history with your friends' Steam names. Neither is ever sent anywhere.

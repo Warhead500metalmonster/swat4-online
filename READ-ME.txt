@@ -13,13 +13,13 @@ INSTALL (once)
      "More info" > "Run anyway". (It appears because the program is not signed.)
   That's all. It finds the game and sets everything up by itself.
   If it can't find the game, it asks for the folder.
-  To change the language, use the button at the bottom right of the window.
+  To change the language, use the button at the top right of the window.
 
 HOST
   1. Press CREATE ROOM. The game opens.
   2. In the game: HOST GAME > choose the mode and map > START SERVER.
      To play missions together, set Game Type to CO-OP.
-  3. Alt+Tab back to the program, select a friend and press INVITE.
+  3. Alt+Tab back to the program, press INVITE FRIENDS, select a friend and press INVITE.
      (Optional: your room is already visible in your friends' lists.)
 
 JOIN
@@ -39,13 +39,13 @@ IMPORTANT
 PROBLEMS
   * If the firewall asks: allow it.
   * If you can't see your friend's room: both of you must be online on Steam (not invisible).
-  * If there is a display problem: untick "Borderless window" and try again.
+  * If there is a display problem: untick "Borderless window" under SETTINGS and try again.
   * If the mouse is too fast or slow: change the sensitivity in the game's SETTINGS.
   * The screen can freeze for 20-30 seconds while a map loads: don't click, wait.
   * If the game freezes completely: wait a minute, then close it. The program saves the cause
     to %LOCALAPPDATA%\SWAT4Online\donma.dmp.
-  * If the game crashed: close it, press LEAVE ROOM in the program and join again.
+  * If the game crashed: close it, press JOIN GAME in the program.
 
 REMOVE THE MOD
-  Press "Remove the mod" at the bottom of the program. The game goes back to its original state.
+  Press REMOVE MOD under SETTINGS in the program. The game goes back to its original state.
   Also remove the mod before joining public servers without it.

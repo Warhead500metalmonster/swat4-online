@@ -12,6 +12,7 @@
 > **Oyun içinde değil.** Herkesin kendi SWAT 4 Gold Edition'ı olmalı. GOG sürümü için yapıldı ve onunla denendi.
 
 <p align="center"><img src="docs/program.tr.png" width="760" alt="SWAT 4 Online penceresi"></p>
+<p align="center"><img src="docs/room.tr.png" width="760" alt="On kişilik oda ve herkesin bağlantısı"></p>
 
 ## Kurulum
 
@@ -21,7 +22,7 @@
 
 Oyunu kendisi bulur, bulamazsa klasörünü sorar.
 
-Program **Türkçe ve İngilizce**. Windows'unun diline uyar, sağ alttaki düğmeyle değişir.
+Program **Türkçe ve İngilizce**. İngilizce açılır, sağ üstteki **TÜRKÇE** düğmesiyle değişir.
 
 ## Oynamak
 
@@ -39,7 +40,7 @@ Oyunu hep bu programdan aç. Oynarken programı kapatma, bağlantı onun üstün
 
 ## Neler yapıyor
 
-- **Steam odaları.** Oyun trafiği Steam üzerinden gider, yalnızca odandakiler bağlanabilir. Steam'de "Spacewar" yazması normaldir, Valve'ın deneme uygulaması kullanılıyor.
+- **Steam odaları.** Oyun trafiği Steam üzerinden gider, yalnızca odandakiler bağlanabilir. Listede kimin bağlı olduğunu ve gecikmesini görürsün, kısa internet kesintisi kimseyi oyundan atmaz. Steam'de "Spacewar" yazması normaldir, Valve'ın deneme uygulaması kullanılıyor.
 - **Co-op'ta 10 kişi**, diğer modlarda 16. Stetchkov Syndicate ek paketi bunu kendisi destekliyor, odalar onunla açılır.
 - **Gerçek geniş ekran.** Ekranının çözünürlüğü, kırpılmamış geniş görüş açısı.
 - **2K ve 4K'da okunan yazılar.**
@@ -48,7 +49,7 @@ Oyunu hep bu programdan aç. Oynarken programı kapatma, bağlantı onun üstün
 - **Oyuncular birbirine takılmaz.** Duvarlar, şüpheliler ve siviller aynı.
 - **Doğrudan fare.** Oyunun küçük hareketleri yavaşlatması ve yumuşatması kapalı.
 - **Kendini günceller.** Açılışta bu sayfadaki sürümlere bakar, dosyayı SHA-256 ile doğrular, oyun sırasında karışmaz.
-- **Temiz kaldırılır.** Önce yedek alır, **Modu kaldır** her şeyi geri koyar.
+- **Temiz kaldırılır.** Önce yedek alır, Ayarlardaki **MODU KALDIR** her şeyi geri koyar.
 
 ## Bilmen gerekenler
 
@@ -65,4 +66,4 @@ Oyunu hep bu programdan aç. Oynarken programı kapatma, bağlantı onun üstün
 - **Gizlilik.** Analiz, reklam ve takip yoktur.
   - **Steam** odaları ve oyun trafiğini taşır. Arkadaşların Steam adını ve odanı görür, Valve'ın gizlilik politikası geçerlidir. Steam ayarlarına göre bağlantı doğrudan kurulabilir, o zaman diğer oyuncuların bilgisayarları IP adresini görebilir.
   - **GitHub**'a her açılışta son sürüm sorulur. Her site gibi IP adresini görür.
-  - **Bilgisayarında** ayarlar ve değiştirilen dosyaların yedekleri `%LOCALAPPDATA%\SWAT4Online` ile oyunun klasöründe durur. Oyun yarım dakika donarsa sebebi bulmak için aynı yere `donma.dmp` yazılır, hiçbir yere gönderilmez.
+  - **Bilgisayarında** ayarlar ve değiştirilen dosyaların yedekleri `%LOCALAPPDATA%\SWAT4Online` ile oyunun klasöründe durur. Oyun yarım dakika donarsa sebebi bulmak için aynı yere `donma.dmp` yazılır. Aynı klasördeki `baglanti.log` bağlantı geçmişini arkadaşlarının Steam adlarıyla tutar. İkisi de hiçbir yere gönderilmez.

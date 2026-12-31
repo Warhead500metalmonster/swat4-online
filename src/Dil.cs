@@ -1,6 +1,5 @@
 // Turkce ve Ingilizce. Yazilar kullanildiklari yerde yan yana durur: Dil.Y("Türkçe", "English").
 using System;
-using System.Globalization;
 using System.IO;
 
 static class Dil
@@ -8,11 +7,11 @@ static class Dil
     static string Dosya { get { return Path.Combine(Yama.Veri, "dil.txt"); } }
     public static bool Tr = Bul();
 
-    // Secim yoksa: Windows'un dili ya da bolgesi Turkce ise Turkce, yoksa Ingilizce.
+    // Kullanici secmediyse Ingilizce.
     static bool Bul()
     {
         try { if (File.Exists(Dosya)) return File.ReadAllText(Dosya).Trim() == "tr"; } catch (Exception) { }
-        return CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "tr" || CultureInfo.CurrentCulture.TwoLetterISOLanguageName == "tr";
+        return false;
     }
     public static void Sec(bool tr)
     {

@@ -10,10 +10,10 @@ using System.Windows.Forms;
 
 static class Tema
 {
-    public static readonly Color Panel = Color.FromArgb(9, 11, 17), Kutu = Color.FromArgb(22, 26, 36), Cizgi = Color.FromArgb(70, 78, 98),
+    public static readonly Color Panel = Color.Black, Kutu = Color.FromArgb(13, 15, 20), Cizgi = Color.FromArgb(70, 78, 98),
         Beyaz = Color.FromArgb(240, 242, 247), Soluk = Color.FromArgb(166, 174, 192), Sonuk = Color.FromArgb(98, 105, 122),
-        Sari = Color.FromArgb(250, 186, 30), Kirmizi = Color.FromArgb(196, 52, 48);
-    public const int En = 1040, Boy = 600, PanelX = 650;
+        Sari = Color.FromArgb(250, 186, 30), Kirmizi = Color.FromArgb(196, 52, 48), Yesil = Color.FromArgb(70, 214, 90);
+    public const int En = 1120, Boy = 630, Bant = 54;       // Bant: oyundaki gibi ustte ve altta siyah serit
     public static float Olcek = 1;
     public static int P(double x) { return (int)Math.Round(x * Olcek); }
     static string Aile(string ad, string yedek) { using (var f = new Font(ad, 10)) return f.Name == ad ? ad : yedek; }
@@ -56,20 +56,19 @@ static class Tema
 
     public static Bitmap ArkaPlan()
     {
-        int w = P(En), h = P(Boy), px = P(PanelX);
+        int w = P(En), h = P(Boy), u = P(Bant), ih = h - 2 * u;
         var b = new Bitmap(w, h, System.Drawing.Imaging.PixelFormat.Format24bppRgb);
         using (var g = Graphics.FromImage(b))
         using (var akis = Assembly.GetExecutingAssembly().GetManifestResourceStream("arka.jpg"))
         using (var resim = Image.FromStream(akis))
         {
-            g.Clear(Panel); g.InterpolationMode = InterpolationMode.HighQualityBicubic; g.PixelOffsetMode = PixelOffsetMode.HighQuality;
-            float rw = (float)h * resim.Width / resim.Height;
-            g.DrawImage(resim, -P(192), 0, rw, h);
-            Karart(g, new Rectangle(px - P(110), 0, P(110), h), 0f, 0, 255);
-            using (var f = new SolidBrush(Panel)) g.FillRectangle(f, px, 0, w - px, h);
-            Karart(g, new Rectangle(0, h - P(210), px, P(210)), 90f, 0, 235);
-            using (var f = Baslik(62)) Genis(g, "SWAT 4", f, Beyaz, new RectangleF(P(19), h - P(112), P(330), P(70)), StringAlignment.Near, 1.24f);
-            using (var f = Baslik(20)) Genis(g, Dil.Y("STEAM ARKADAŞLARINLA ONLINE", "ONLINE WITH YOUR STEAM FRIENDS"), f, Sari, new RectangleF(P(30), h - P(48), P(520), P(28)), StringAlignment.Near, 1.2f);
+            g.Clear(Color.Black); g.InterpolationMode = InterpolationMode.HighQualityBicubic; g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+            g.DrawImage(resim, P(192), u, (float)ih * resim.Width / resim.Height, ih);
+            Karart(g, new Rectangle(P(185), u, P(400), ih), 0f, 255, 0);
+            Karart(g, new Rectangle(P(640), u, w - P(640), ih), 0f, 0, 235);
+            using (var f = new SolidBrush(Color.Black)) { g.FillRectangle(f, 0, 0, w, u); g.FillRectangle(f, 0, h - u, w, u); }
+            using (var f = Baslik(62)) Genis(g, "SWAT 4", f, Beyaz, new RectangleF(P(23), P(64), P(330), P(66)), StringAlignment.Near, 1.24f);
+            using (var f = Baslik(15)) Genis(g, "ONLINE", f, Sari, new RectangleF(P(316), P(99), P(120), P(22)), StringAlignment.Near, 1.24f);
         }
         return b;
     }
@@ -80,54 +79,75 @@ static class Tema
     }
 }
 
-enum Tur { Ana, Ikinci, Tehlike, Yazi }
+// Oyunun ana menusundeki buyuk yazilar: resmin ustunde durur, uzerine gelince sararir.
+class MenuYazi : Button
+{
+    bool ustunde;
+    public MenuYazi(Action a)
+    {
+        UseMnemonic = false; Cursor = Cursors.Hand; Font = Tema.Baslik(27);
+        SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
+        Click += (s, e) => a();
+    }
+    protected override void OnMouseEnter(EventArgs e) { ustunde = true; base.OnMouseEnter(e); Invalidate(); }
+    protected override void OnMouseLeave(EventArgs e) { ustunde = false; base.OnMouseLeave(e); Invalidate(); }
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        var g = e.Graphics; var f = FindForm();
+        if (f != null && f.BackgroundImage != null) g.DrawImage(f.BackgroundImage, ClientRectangle, Bounds, GraphicsUnit.Pixel); else g.Clear(Color.Black);
+        Color c = !Enabled ? Tema.Sonuk : ustunde || (Focused && ShowFocusCues) ? Tema.Sari : Tema.Beyaz;
+        Tema.Genis(g, Text, Font, c, new RectangleF(-Tema.P(4), Tema.P(1), Width, Height), StringAlignment.Near, 1.24f);
+    }
+}
 
+// Oyundaki dugmeler. Dolu: beyaz zemin siyah yazi. Bos: siyah zemin beyaz cerceve.
 class Dugme : Button
 {
-    readonly Tur tur; bool ustunde, basili;
-    public Dugme(Tur t, Action a)
+    readonly bool dolu; bool ustunde;
+    public Dugme(bool dolu, double px, Action a)
     {
-        tur = t; UseMnemonic = false; Cursor = Cursors.Hand; BackColor = Tema.Panel;
-        Font = t == Tur.Yazi ? Tema.Metin(12.5) : Tema.Baslik(t == Tur.Ikinci ? 17 : 20);
+        this.dolu = dolu; UseMnemonic = false; Cursor = Cursors.Hand; Font = Tema.Baslik(px);
         SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
         Click += (s, e) => a();
     }
     protected override void OnMouseEnter(EventArgs e) { ustunde = true; base.OnMouseEnter(e); Invalidate(); }
     protected override void OnMouseLeave(EventArgs e) { ustunde = false; base.OnMouseLeave(e); Invalidate(); }
-    protected override void OnMouseDown(MouseEventArgs e) { basili = true; base.OnMouseDown(e); Invalidate(); }
-    protected override void OnMouseUp(MouseEventArgs e) { basili = false; base.OnMouseUp(e); Invalidate(); }
     protected override void OnPaint(PaintEventArgs e)
     {
-        var g = e.Graphics; g.Clear(Tema.Panel);
-        bool ust = Enabled && ustunde; Color zemin = Tema.Panel, cerceve = Color.Empty, yazi;
-        if (tur == Tur.Yazi) yazi = !Enabled ? Tema.Sonuk : ust ? Tema.Sari : Tema.Soluk;
-        else if (!Enabled) { cerceve = Tema.Cizgi; yazi = Tema.Sonuk; }
-        else if (tur == Tur.Ana) { zemin = ust ? Color.FromArgb(255, 208, 92) : Tema.Sari; yazi = Color.Black; }
-        else if (tur == Tur.Tehlike) { zemin = ust ? Color.FromArgb(222, 72, 66) : Tema.Kirmizi; yazi = Color.White; }
-        else { cerceve = yazi = ust ? Tema.Sari : Tema.Beyaz; }
-        if (basili && Enabled && zemin != Tema.Panel) zemin = ControlPaint.Dark(zemin, 0.02f);
-        using (var f = new SolidBrush(zemin)) g.FillRectangle(f, ClientRectangle);
-        int k = Tema.P(2);
-        if (cerceve != Color.Empty) using (var p = new Pen(cerceve, k) { Alignment = PenAlignment.Inset }) g.DrawRectangle(p, 0, 0, Width - (k == 1 ? 1 : 0), Height - (k == 1 ? 1 : 0));
-        if (tur == Tur.Yazi) TextRenderer.DrawText(g, Text, Font, ClientRectangle, yazi, (TextAlign == ContentAlignment.MiddleRight ? TextFormatFlags.Right : TextFormatFlags.Left) | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
-        else Tema.Genis(g, Text, Font, yazi, new RectangleF(Tema.P(8), Tema.P(2), Width - Tema.P(16), Height), StringAlignment.Center);
-        if (Focused && ShowFocusCues) { var r = ClientRectangle; r.Inflate(-Tema.P(4), -Tema.P(4)); using (var p = new Pen(yazi) { DashStyle = DashStyle.Dot }) g.DrawRectangle(p, r.X, r.Y, r.Width - 1, r.Height - 1); }
+        var g = e.Graphics; bool d = dolu && Enabled, ust = Enabled && (ustunde || (Focused && ShowFocusCues));
+        Color renk = !Enabled ? Tema.Cizgi : ust ? Tema.Sari : Tema.Beyaz;
+        g.Clear(d ? renk : Color.Black);
+        if (!d) using (var p = new Pen(renk, Tema.P(2)) { Alignment = PenAlignment.Inset }) g.DrawRectangle(p, 0, 0, Width - (Tema.P(2) == 1 ? 1 : 0), Height - (Tema.P(2) == 1 ? 1 : 0));
+        Tema.Genis(g, Text, Font, d ? Color.Black : !Enabled ? Tema.Sonuk : renk, new RectangleF(Tema.P(6), Tema.P(1), Width - Tema.P(12), Height), StringAlignment.Center, 1.2f);
     }
 }
+
+// Oyundaki OBJECTIVES / TEAM STATUS basligi: beyaz serit, siyah yazi.
+class Serit : Label
+{
+    public Serit() { Font = Tema.Baslik(15); UseMnemonic = false; }
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        e.Graphics.Clear(Tema.Beyaz);
+        Tema.Genis(e.Graphics, Text, Font, Color.Black, new RectangleF(Tema.P(8), Tema.P(1), Width - Tema.P(12), Height), StringAlignment.Near, 1.2f);
+    }
+}
+
+class Satir { public ulong Id; public string Yazi, Sag = ""; public bool Iyi = true; public override string ToString() { return Yazi; } }
 
 class Kutucuk : CheckBox
 {
     bool ustunde;
     public Kutucuk()
     {
-        Font = Tema.Metin(13); BackColor = Tema.Panel; Cursor = Cursors.Hand;
+        Font = Tema.Metin(13); BackColor = Tema.Kutu; Cursor = Cursors.Hand;
         SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
     }
     protected override void OnMouseEnter(EventArgs e) { ustunde = true; base.OnMouseEnter(e); Invalidate(); }
     protected override void OnMouseLeave(EventArgs e) { ustunde = false; base.OnMouseLeave(e); Invalidate(); }
     protected override void OnPaint(PaintEventArgs e)
     {
-        var g = e.Graphics; g.Clear(Tema.Panel); g.SmoothingMode = SmoothingMode.AntiAlias;
+        var g = e.Graphics; g.Clear(Tema.Kutu); g.SmoothingMode = SmoothingMode.AntiAlias;
         int k = Tema.P(16), y = (Height - k) / 2; Color c = !Enabled ? Tema.Sonuk : ustunde || (Focused && ShowFocusCues) ? Tema.Sari : Tema.Soluk;
         using (var p = new Pen(c, Tema.P(1.5))) g.DrawRectangle(p, 1, y, k, k);
         if (Checked) using (var p = new Pen(Enabled ? Tema.Sari : Tema.Sonuk, Tema.P(2.4)))
@@ -140,7 +160,7 @@ class Liste : ListBox
 {
     public Liste()
     {
-        DrawMode = DrawMode.OwnerDrawFixed; ItemHeight = Tema.P(34); Font = Tema.Metin(14.5); BackColor = Tema.Kutu; ForeColor = Tema.Beyaz;
+        DrawMode = DrawMode.OwnerDrawFixed; ItemHeight = Tema.P(30); Font = Tema.Metin(14); BackColor = Tema.Kutu; ForeColor = Tema.Beyaz;
         BorderStyle = BorderStyle.None; IntegralHeight = false;
     }
     protected override void OnHandleCreated(EventArgs e) { base.OnHandleCreated(e); Tema.KoyuKaydirma(Handle); }
@@ -150,7 +170,10 @@ class Liste : ListBox
         bool s = (e.State & DrawItemState.Selected) != 0;
         using (var f = new SolidBrush(s ? Color.FromArgb(52, 58, 76) : Tema.Kutu)) e.Graphics.FillRectangle(f, e.Bounds);
         if (s) using (var f = new SolidBrush(Tema.Sari)) e.Graphics.FillRectangle(f, e.Bounds.X, e.Bounds.Y, Tema.P(4), e.Bounds.Height);
-        var r = e.Bounds; r.X += Tema.P(14); r.Width -= Tema.P(20);
-        TextRenderer.DrawText(e.Graphics, Items[e.Index].ToString(), Font, r, Tema.Beyaz, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+        var x = (Satir)Items[e.Index]; var r = e.Bounds; r.X += Tema.P(12); r.Width -= Tema.P(22);
+        const TextFormatFlags F = TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding;
+        int sag = x.Sag == "" ? 0 : TextRenderer.MeasureText(e.Graphics, x.Sag, Font, r.Size, F).Width + Tema.P(8);
+        if (sag > 0) TextRenderer.DrawText(e.Graphics, x.Sag, Font, r, x.Iyi ? Tema.Yesil : Tema.Sari, F | TextFormatFlags.Right);
+        r.Width -= sag; TextRenderer.DrawText(e.Graphics, x.Yazi, Font, r, Tema.Beyaz, F);
     }
 }
